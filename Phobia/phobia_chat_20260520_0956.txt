@@ -1,0 +1,32 @@
+Phobia Tracker - AI Chat Export
+Date: 2026-05-20 09:56
+==================================================
+
+AI Assistant: Hello! I'm your AI Phobia Assistant 💜
+
+Feel free to talk about any fears, anxiety, or symptoms. Everything stays private.
+
+You: hi
+
+AI Assistant: I'm here with you. Would you like some breathing exercises?
+
+You: water phobia
+
+AI Assistant: I'm here with you. Would you like some breathing exercises?
+
+You: yes
+
+AI Assistant: Try box breathing: In 4s • Hold 4s • Out 6s.
+
+You: next
+
+AI Assistant: You're taking a brave step by talking about this.
+
+You: yes
+
+AI Assistant: You're taking a brave step by talking about this.
+
+You: give me more information
+
+AI Assistant: Try box breathing: In 4s • Hold 4s • Out 6s.
+

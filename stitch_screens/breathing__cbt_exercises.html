@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Therapy Tools - PhobiaGram</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#d2bbff",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-secondary-fixed": "#0f0069",
+                        "surface-container-high": "#2c273c",
+                        "inverse-surface": "#e8defb",
+                        "secondary-container": "#3626ce",
+                        "on-surface-variant": "#ccc3d8",
+                        "secondary-fixed": "#e2dfff",
+                        "inverse-primary": "#732ee4",
+                        "on-tertiary": "#003825",
+                        "on-secondary-container": "#b3b1ff",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "on-background": "#e8defb",
+                        "surface-container": "#221c31",
+                        "on-tertiary-fixed": "#002114",
+                        "surface-variant": "#373147",
+                        "surface-bright": "#3c364c",
+                        "secondary": "#c3c0ff",
+                        "on-primary-container": "#ede0ff",
+                        "surface-dim": "#151024",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "outline-variant": "#4a4455",
+                        "tertiary": "#68dba9",
+                        "on-primary-fixed": "#25005a",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#151024",
+                        "outline": "#958da1",
+                        "on-secondary": "#1d00a5",
+                        "on-surface": "#e8defb",
+                        "tertiary-container": "#007551",
+                        "surface-container-lowest": "#100b1f",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "surface-container-highest": "#373147",
+                        "on-primary": "#3f008e",
+                        "primary-fixed": "#eaddff",
+                        "on-tertiary-container": "#88fbc6",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "surface-container-low": "#1d182d",
+                        "primary-container": "#7c3aed",
+                        "surface-tint": "#d2bbff",
+                        "primary-fixed-dim": "#d2bbff",
+                        "inverse-on-surface": "#332d43",
+                        "error-container": "#93000a",
+                        "background": "#151024"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "3xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Sora"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Sora"],
+                        "display-md": ["Sora"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-md": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    },
+                    animation: {
+                        'breathe': 'breathe 8s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        breathe: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '0.6' },
+                            '40%, 60%': { transform: 'scale(1.4)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(44, 39, 60, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-shadow {
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.15);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(210, 187, 255, 0.5);
+        }
+        
+        /* Custom Scrollbar for inner panels */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a4455;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #958da1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-low dark:bg-surface-container-low backdrop-blur-xl border-r border-outline-variant z-40 hidden md:flex flex-col">
+<div class="flex flex-col h-full p-lg overflow-y-auto">
+<div class="mb-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container">account_circle</span>
+</div>
+<div>
+<h1 class="text-headline-lg font-headline-lg font-bold text-primary">PhobiaGram</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Mental Wellness</p>
+</div>
+</div>
+<div class="flex-1 space-y-xs">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-md py-sm rounded-lg hover:bg-surface-container-high transition-colors duration-250" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md bg-primary-container text-on-primary-container rounded-lg px-md py-sm transition-transform duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] scale-95 shadow-[0_0_15px_rgba(124,58,237,0.3)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="text-label-md font-label-md font-bold">Therapy Tools</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-md py-sm rounded-lg hover:bg-surface-container-high transition-colors duration-250 hover:scale-[1.02]" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-label-md font-label-md">Progress</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-md py-sm rounded-lg hover:bg-surface-container-high transition-colors duration-250 hover:scale-[1.02]" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-label-md font-label-md">Community</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-md py-sm rounded-lg hover:bg-surface-container-high transition-colors duration-250 hover:scale-[1.02]" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</div>
+<button class="mt-auto w-full h-[44px] bg-primary-container text-on-primary-container rounded-lg font-label-md text-label-md hover:scale-[1.02] transition-transform duration-250 shadow-[0_0_20px_rgba(124,58,237,0.2)] hover:shadow-[0_0_25px_rgba(124,58,237,0.4)] flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">add</span>
+                New Entry
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 w-full md:ml-[260px] flex flex-col min-h-screen relative">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-lg h-[72px] sticky top-0 z-30 bg-surface-dim/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant md:hidden">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">PhobiaGram</h1>
+<div class="flex items-center gap-sm text-on-surface-variant">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors duration-250"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors duration-250"><span class="material-symbols-outlined">account_circle</span></button>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 p-md md:p-xl overflow-y-auto w-full max-w-[1200px] mx-auto space-y-xl">
+<!-- Hero Section -->
+<section class="mb-xl relative">
+<!-- Subtle background glow for hero -->
+<div class="absolute -top-10 -left-10 w-64 h-64 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<h1 class="text-display-md md:text-display-lg font-display-md md:font-display-lg text-on-surface mb-sm tracking-tight text-glow relative z-10">
+                    Therapy Sanctuary
+                </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl relative z-10">
+                    Grounding techniques and cognitive behavioral tools to manage acute anxiety.
+                </p>
+</section>
+<!-- Two Panel Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-stretch">
+<!-- Left Panel: Guided Breathing (Bento Glass Card) -->
+<div class="glass-panel rounded-[16px] p-lg flex flex-col items-center justify-between min-h-[500px] relative overflow-hidden group glow-shadow">
+<!-- Ambient background element -->
+<div class="absolute inset-0 bg-gradient-to-b from-primary-container/5 to-transparent pointer-events-none"></div>
+<!-- Header & Tabs -->
+<div class="w-full flex flex-col sm:flex-row justify-between items-center gap-md z-10">
+<div class="flex bg-surface-container-lowest rounded-lg p-xs border border-surface-container-highest">
+<button class="px-md py-sm rounded-md bg-surface-container-high text-on-surface text-label-sm font-label-sm shadow-sm transition-all duration-200">4-7-8</button>
+<button class="px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 text-label-sm font-label-sm transition-all duration-200">Box Breathing</button>
+<button class="px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 text-label-sm font-label-sm transition-all duration-200">Deep Belly</button>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+<!-- Breathing Visualizer -->
+<div class="relative w-64 h-64 my-xl flex items-center justify-center z-10">
+<!-- Outer Timer Ring -->
+<svg class="absolute inset-0 w-full h-full -rotate-90 animate-spin-slow" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="48" stroke="rgba(149, 141, 161, 0.2)" stroke-width="2"></circle>
+<circle class="transition-all duration-1000 ease-linear" cx="50" cy="50" fill="none" r="48" stroke="#7c3aed" stroke-dasharray="301.59" stroke-dashoffset="150" stroke-width="2"></circle>
+</svg>
+<!-- Expanding Circle -->
+<div class="absolute w-32 h-32 rounded-full bg-gradient-to-tr from-primary-container to-tertiary-container opacity-60 blur-md animate-breathe mix-blend-screen"></div>
+<div class="absolute w-28 h-28 rounded-full bg-surface-container-lowest border border-primary/30 shadow-[0_0_30px_rgba(124,58,237,0.3)] flex items-center justify-center z-20 backdrop-blur-sm">
+<span class="text-headline-md font-headline-md text-primary tracking-widest uppercase">Inhale</span>
+</div>
+</div>
+<!-- Controls & Progress -->
+<div class="w-full flex flex-col items-center gap-md z-10">
+<p class="text-label-md font-label-md text-on-surface-variant">Session: 3 of 5 cycles</p>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all hover:scale-105">
+<span class="material-symbols-outlined text-[20px]">replay</span>
+</button>
+<button class="h-12 px-xl rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md shadow-[0_0_20px_rgba(124,58,237,0.2)] hover:shadow-[0_0_30px_rgba(124,58,237,0.4)] hover:scale-105 transition-all duration-250 flex items-center gap-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span>
+                                Pause
+                            </button>
+<button class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all hover:scale-105">
+<span class="material-symbols-outlined text-[20px]">stop</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Panel: CBT & Grounding -->
+<div class="flex flex-col gap-lg h-full">
+<!-- Grounding Exercise Card -->
+<div class="bg-[#1A1030] border border-[#251848] rounded-[16px] p-lg flex-1 flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[100px]">nature_people</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-sm flex items-center gap-sm z-10">
+<span class="material-symbols-outlined text-tertiary">my_location</span>
+                            5-4-3-2-1 Grounding
+                        </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-md z-10">Identify elements in your environment to anchor yourself to the present.</p>
+<div class="grid grid-cols-5 gap-sm mt-auto z-10">
+<div class="flex flex-col items-center gap-xs p-sm bg-surface-container-low rounded-lg border border-surface-container-highest hover:bg-surface-variant transition-colors group cursor-pointer">
+<span class="text-headline-md font-headline-md text-on-surface group-hover:text-tertiary transition-colors">5</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface text-[20px]">visibility</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant group-hover:text-on-surface font-label-sm">See</span>
+</div>
+<div class="flex flex-col items-center gap-xs p-sm bg-surface-container-low rounded-lg border border-surface-container-highest hover:bg-surface-variant transition-colors group cursor-pointer">
+<span class="text-headline-md font-headline-md text-on-surface group-hover:text-primary transition-colors">4</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface text-[20px]">pan_tool</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant group-hover:text-on-surface font-label-sm">Feel</span>
+</div>
+<div class="flex flex-col items-center gap-xs p-sm bg-surface-container-low rounded-lg border border-surface-container-highest hover:bg-surface-variant transition-colors group cursor-pointer">
+<span class="text-headline-md font-headline-md text-on-surface group-hover:text-secondary-fixed transition-colors">3</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface text-[20px]">hearing</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant group-hover:text-on-surface font-label-sm">Hear</span>
+</div>
+<div class="flex flex-col items-center gap-xs p-sm bg-surface-container-low rounded-lg border border-surface-container-highest hover:bg-surface-variant transition-colors group cursor-pointer">
+<span class="text-headline-md font-headline-md text-on-surface group-hover:text-tertiary-fixed transition-colors">2</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface text-[20px]">local_florist</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant group-hover:text-on-surface font-label-sm">Smell</span>
+</div>
+<div class="flex flex-col items-center gap-xs p-sm bg-surface-container-low rounded-lg border border-surface-container-highest hover:bg-surface-variant transition-colors group cursor-pointer opacity-50">
+<span class="text-headline-md font-headline-md text-on-surface group-hover:text-inverse-primary transition-colors">1</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface text-[20px]">restaurant</span>
+<span class="text-[10px] uppercase tracking-wider text-on-surface-variant group-hover:text-on-surface font-label-sm">Taste</span>
+</div>
+</div>
+</div>
+<!-- Thought Reframing Card -->
+<div class="bg-[#1A1030] border border-[#251848] rounded-[16px] p-lg flex-1 flex flex-col">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">psychology_alt</span>
+                            Thought Reframing
+                        </h3>
+<div class="flex flex-col gap-sm mt-sm flex-1">
+<!-- Anxious Thought -->
+<div class="p-md rounded-lg bg-surface-container-low border-l-4 border-error/70 relative">
+<span class="text-[10px] uppercase font-label-sm text-error/80 tracking-wider block mb-1">Anxious Thought</span>
+<p class="text-body-sm font-body-sm text-on-surface">"If I go to the meeting, everyone will notice my hands shaking and judge me."</p>
+</div>
+<!-- Arrow indicator -->
+<div class="flex justify-center -my-2 z-10">
+<div class="bg-[#1A1030] rounded-full p-1 border border-[#251848]">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">arrow_downward</span>
+</div>
+</div>
+<!-- Reframed Thought -->
+<div class="p-md rounded-lg bg-surface-container-low border-l-4 border-[#059669]/70 relative">
+<span class="text-[10px] uppercase font-label-sm text-[#059669]/80 tracking-wider block mb-1">Rational Reframe</span>
+<p class="text-body-sm font-body-sm text-on-surface">"People are focused on the content, not my hands. If they do notice, it just means I'm human and nervous."</p>
+</div>
+</div>
+<button class="mt-md w-full h-[44px] bg-transparent border border-outline-variant text-on-surface rounded-lg font-label-md text-label-md hover:bg-surface-container-high hover:scale-[1.02] transition-all duration-250 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+                            Add My Own Thought
+                        </button>
+</div>
+</div>
+</div>
+<div class="h-xl w-full"></div> <!-- Bottom padding spacer -->
+</div>
+</main>
+</body></html>

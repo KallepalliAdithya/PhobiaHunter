@@ -1,0 +1,70 @@
+{
+    "Arachnophobia": {
+        "description": "Fear of spiders.",
+        "symptoms": "Sweating, trembling, panic when seeing spiders."
+    },
+    "Acrophobia": {
+        "description": "Fear of heights.",
+        "symptoms": "Dizziness, shortness of breath, fear of falling."
+    },
+    "Claustrophobia": {
+        "description": "Fear of confined or crowded spaces.",
+        "symptoms": "Shortness of breath, sweating, rapid heartbeat."
+    },
+    "Agoraphobia": {
+        "description": "Fear of open or public spaces.",
+        "symptoms": "Panic attacks, fear of leaving home, dizziness."
+    },
+    "Ophidiophobia": {
+        "description": "Fear of snakes.",
+        "symptoms": "Rapid heartbeat, panic, avoidance of outdoor areas."
+    },
+    "Nyctophobia": {
+        "description": "Fear of the dark or nighttime.",
+        "symptoms": "Sleep disturbances, anxiety, sweating."
+    },
+    "Cynophobia": {
+        "description": "Fear of dogs.",
+        "symptoms": "Panic, rapid breathing, avoidance of dogs or parks."
+    },
+    "Trypanophobia": {
+        "description": "Fear of needles or injections.",
+        "symptoms": "Fainting, nausea, anxiety during medical visits."
+    },
+    "Aerophobia": {
+        "description": "Fear of flying.",
+        "symptoms": "Nausea, panic attacks, sweating before or during flights."
+    },
+    "Mysophobia": {
+        "description": "Fear of germs or dirt.",
+        "symptoms": "Compulsive handwashing, cleaning, or avoiding contact."
+    },
+    "Thanatophobia": {
+        "description": "Fear of death or dying.",
+        "symptoms": "Severe anxiety, panic attacks, avoidance of funerals."
+    },
+    "Social Phobia": {
+        "description": "Fear of social situations or being judged.",
+        "symptoms": "Blushing, sweating, trembling, fear of speaking."
+    },
+    "Glossophobia": {
+        "description": "Fear of public speaking.",
+        "symptoms": "Dry mouth, shaking, stuttering, anxiety."
+    },
+    "Entomophobia": {
+        "description": "Fear of insects.",
+        "symptoms": "Screaming, fleeing, or excessive cleaning."
+    },
+    "Astraphobia": {
+        "description": "Fear of thunder and lightning.",
+        "symptoms": "Crying, hiding, panic attacks during storms."
+    },
+    "Nosocomephobia": {
+        "description": "Fear of hospitals.",
+        "symptoms": "Nausea, trembling, refusal to enter hospital buildings."
+    },
+    "Emetophobia": {
+        "description": "Fear of vomiting.",
+        "symptoms": "Avoiding eating, constant nausea, anxiety."
+    }
+}

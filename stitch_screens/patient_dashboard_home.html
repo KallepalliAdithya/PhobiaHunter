@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SerenePath - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: #151024;
+    color: #e8defb;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+  }
+</style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "outline-variant": "#4a4455",
+                "on-secondary-fixed": "#0f0069",
+                "tertiary-fixed-dim": "#68dba9",
+                "on-primary-fixed": "#25005a",
+                "on-surface-variant": "#ccc3d8",
+                "on-tertiary-fixed-variant": "#005137",
+                "tertiary-fixed": "#85f8c4",
+                "surface-container-highest": "#373147",
+                "primary-fixed": "#eaddff",
+                "tertiary": "#68dba9",
+                "surface-bright": "#3c364c",
+                "on-primary-fixed-variant": "#5a00c6",
+                "secondary-fixed-dim": "#c3c0ff",
+                "primary-container": "#7c3aed",
+                "error-container": "#93000a",
+                "outline": "#958da1",
+                "primary": "#d2bbff",
+                "surface-container": "#221c31",
+                "on-secondary": "#1d00a5",
+                "surface-container-low": "#1d182d",
+                "error": "#ffb4ab",
+                "tertiary-container": "#007551",
+                "on-primary-container": "#ede0ff",
+                "on-error-container": "#ffdad6",
+                "on-secondary-fixed-variant": "#3323cc",
+                "on-error": "#690005",
+                "surface-dim": "#151024",
+                "surface-variant": "#373147",
+                "on-surface": "#e8defb",
+                "background": "#151024",
+                "secondary": "#c3c0ff",
+                "on-tertiary-container": "#88fbc6",
+                "inverse-primary": "#732ee4",
+                "primary-fixed-dim": "#d2bbff",
+                "surface-container-high": "#2c273c",
+                "on-tertiary": "#003825",
+                "surface-tint": "#d2bbff",
+                "on-tertiary-fixed": "#002114",
+                "surface": "#151024",
+                "inverse-surface": "#e8defb",
+                "secondary-fixed": "#e2dfff",
+                "secondary-container": "#3626ce",
+                "on-secondary-container": "#b3b1ff",
+                "on-background": "#e8defb",
+                "inverse-on-surface": "#332d43",
+                "surface-container-lowest": "#100b1f",
+                "on-primary": "#3f008e"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "xs": "4px",
+                "xl": "32px",
+                "md": "16px",
+                "lg": "24px",
+                "2xl": "48px",
+                "sm": "8px",
+                "3xl": "64px"
+        },
+        "fontFamily": {
+                "label-sm": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Sora"
+                ],
+                "display-md": [
+                        "Sora"
+                ],
+                "display-lg": [
+                        "Sora"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "body-sm": [
+                        "Inter"
+                ],
+                "body-lg": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Sora"
+                ],
+                "headline-md": [
+                        "Sora"
+                ]
+        },
+        "fontSize": {
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "14px",
+                                "letterSpacing": "0.04em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "display-md": [
+                        "36px",
+                        {
+                                "lineHeight": "44px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "20px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row font-body-md text-body-md overflow-x-hidden">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden lg:flex flex-col h-screen fixed left-0 top-0 p-lg w-[260px] z-50 bg-surface-container-low/60 backdrop-blur-2xl dark:bg-surface-container-low/60 border-r border-outline-variant/20 shadow-2xl">
+<div class="flex items-center gap-sm mb-xl">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="spa">spa</span>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">SerenePath</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Clinical Sanctuary</p>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container h-11 rounded-lg flex items-center justify-center gap-2 mb-xl font-label-md text-label-md hover:scale-[1.02] transition-transform shadow-[0_0_15px_rgba(124,58,237,0.3)]">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> New Session
+    </button>
+<nav class="flex-1 flex flex-col gap-sm">
+<a class="flex items-center gap-md bg-primary-container text-on-primary-container rounded-lg px-md py-sm shadow-[0_0_15px_rgba(124,58,237,0.3)] scale-[1.02] transition-transform text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+        Dashboard
+      </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+        Library
+      </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+        Sessions
+      </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+        Analysis
+      </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+        Assessment
+      </a>
+</nav>
+<div class="mt-auto flex flex-col gap-sm pt-md border-t border-outline-variant/20">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+        Support
+      </a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+        Sign Out
+      </a>
+</div>
+</aside>
+<!-- TopAppBar (Mobile) -->
+<header class="fixed top-0 left-0 w-full z-40 flex justify-between items-center px-lg h-16 bg-surface/80 backdrop-blur-xl dark:bg-surface/80 border-b border-outline-variant/10 shadow-sm lg:hidden">
+<h1 class="text-headline-md font-headline-md font-bold tracking-tight text-primary dark:text-primary">SerenePath</h1>
+<div class="flex gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 p-2 rounded-full active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 p-2 rounded-full active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-[260px] pt-16 lg:pt-0 pb-20 lg:pb-0 p-4 md:p-lg lg:p-xl max-w-[1200px] mx-auto w-full flex flex-col gap-lg lg:gap-xl min-h-screen">
+<!-- Hero Greeting Card -->
+<section class="relative w-full rounded-[20px] overflow-hidden shadow-2xl" style="background: linear-gradient(135deg, #1E1040 0%, #2D1B69 100%);">
+<!-- Noise overlay -->
+<div class="absolute inset-0 opacity-10 pointer-events-none mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+<div class="flex flex-col md:flex-row items-center justify-between p-lg md:p-xl lg:p-2xl relative z-10">
+<div class="flex-1 mb-lg md:mb-0">
+<div class="inline-block bg-primary-container/20 border border-primary/30 text-primary px-3 py-1 rounded-full text-label-sm font-label-sm mb-md backdrop-blur-md">
+            Thursday, 21 May
+          </div>
+<h2 class="font-headline-lg text-headline-lg lg:font-display-md lg:text-display-md text-white mb-2">Good morning, Pranav 👋</h2>
+<p class="text-body-lg font-body-lg text-[#A89CC8] mb-4">How are you feeling today?</p>
+<p class="text-sm italic text-[#6B5B95]">Every step you take is a step toward a calmer, stronger you.</p>
+</div>
+<div class="w-full md:w-1/3 flex justify-end">
+<img alt="Meditation Illustration" class="w-48 h-48 md:w-64 md:h-64 object-contain drop-shadow-[0_0_30px_rgba(124,58,237,0.4)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzGes7sVGWTupqxOw_K76oE4ic5FmePRkSZ-U7SCIcZzFS9iOGiRP4ehVRkN4_9RRz71EWfYZ-sG83zi7sgLmXsuonAlB7KQMCYS0ML1QwhS9PM51Z91uy__XHJuO0LKjSQXYVkC6Ux8PwBHR6zH6XVJROvMF_BYzd20Jesyl5uWkZrfy0WMpVWa7CNhLFpCM1JM_LX8i1A9S5C36pZiEwLstwIwsiPR7cw4qkMCAN8VgHIAgoQRu34zjpid0OYz87jIVoA8CIfj5W"/>
+</div>
+</div>
+</section>
+<!-- Stats Row -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Card 1 -->
+<div class="bg-surface border border-outline-variant/30 rounded-lg p-lg hover:shadow-[0_0_20px_rgba(124,58,237,0.1)] transition-all duration-250">
+<div class="flex justify-between items-start mb-md">
+<div class="p-2 bg-amber-500/10 rounded-lg border border-amber-500/20">
+<span class="material-symbols-outlined text-amber-400" data-icon="psychology">psychology</span>
+</div>
+<span class="bg-emerald-500/20 text-emerald-400 text-xs px-2 py-1 rounded-full border border-emerald-500/30">Mild</span>
+</div>
+<div class="mb-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Anxiety Score</span>
+</div>
+<div class="flex items-end justify-between">
+<span class="text-headline-lg font-headline-lg text-white">32<span class="text-body-sm text-on-surface-variant">/100</span></span>
+<!-- Fake sparkline -->
+<div class="w-16 h-8 flex items-end gap-1 opacity-80">
+<div class="w-2 bg-rose-400/40 h-3 rounded-t-sm"></div>
+<div class="w-2 bg-rose-400/60 h-5 rounded-t-sm"></div>
+<div class="w-2 bg-rose-400/80 h-4 rounded-t-sm"></div>
+<div class="w-2 bg-rose-400 h-6 rounded-t-sm"></div>
+<div class="w-2 bg-rose-400 h-2 rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface border border-outline-variant/30 rounded-lg p-lg hover:shadow-[0_0_20px_rgba(124,58,237,0.1)] transition-all duration-250">
+<div class="flex justify-between items-start mb-md">
+<div class="p-2 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
+<span class="material-symbols-outlined text-emerald-400" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+</div>
+<span class="bg-emerald-500/20 text-emerald-400 text-xs px-2 py-1 rounded-full border border-emerald-500/30">Good</span>
+</div>
+<div class="mb-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Mood Score</span>
+</div>
+<div class="flex items-end justify-between">
+<span class="text-headline-lg font-headline-lg text-white">72<span class="text-body-sm text-on-surface-variant">/100</span></span>
+<!-- Fake sparkline -->
+<div class="w-16 h-8 flex items-end gap-1 opacity-80">
+<div class="w-2 bg-emerald-400/40 h-4 rounded-t-sm"></div>
+<div class="w-2 bg-emerald-400/60 h-5 rounded-t-sm"></div>
+<div class="w-2 bg-emerald-400/80 h-7 rounded-t-sm"></div>
+<div class="w-2 bg-emerald-400 h-6 rounded-t-sm"></div>
+<div class="w-2 bg-emerald-400 h-8 rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface border border-outline-variant/30 rounded-lg p-lg hover:shadow-[0_0_20px_rgba(124,58,237,0.1)] transition-all duration-250">
+<div class="flex justify-between items-start mb-md">
+<div class="p-2 bg-primary/10 rounded-lg border border-primary/20">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_month">calendar_month</span>
+</div>
+</div>
+<div class="mb-1">
+<span class="text-body-sm font-body-sm text-on-surface-variant">Sessions This Month</span>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-lg font-headline-lg text-white">14</span>
+<span class="text-label-sm font-label-sm text-emerald-400 mt-1">+3 from last month</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface border border-outline-variant/30 rounded-lg p-lg hover:shadow-[0_0_20px_rgba(124,58,237,0.1)] transition-all duration-250 flex flex-col items-center justify-center relative overflow-hidden">
+<div class="relative w-24 h-24 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90 transform" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="68, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-headline-md font-headline-md font-bold text-white">68%</span>
+</div>
+</div>
+<span class="text-label-sm font-label-sm text-primary mt-3 font-semibold tracking-wide">Keep going!</span>
+</div>
+</section>
+<!-- Quick Actions & Bottom Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Quick Actions (2x2) -->
+<section class="lg:col-span-1 grid grid-cols-2 gap-md">
+<!-- Action 1 -->
+<button class="bg-surface border border-outline-variant/20 rounded-lg p-md text-left hover:border-primary/50 hover:bg-surface-container-high transition-all duration-250 group">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center mb-md shadow-[0_0_15px_rgba(124,58,237,0.4)] group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-sm" data-icon="assignment_add">assignment_add</span>
+</div>
+<h3 class="text-label-md font-label-md text-on-surface mb-1">Start Assessment</h3>
+<p class="text-[11px] text-on-surface-variant mb-3 leading-tight line-clamp-2">Log your current symptoms.</p>
+<div class="flex justify-end">
+<span class="material-symbols-outlined text-primary text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</button>
+<!-- Action 2 -->
+<button class="bg-surface border border-outline-variant/20 rounded-lg p-md text-left hover:border-primary/50 hover:bg-surface-container-high transition-all duration-250 group">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center mb-md shadow-[0_0_15px_rgba(5,150,105,0.4)] group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<h3 class="text-label-md font-label-md text-on-surface mb-1">AI Companion</h3>
+<p class="text-[11px] text-on-surface-variant mb-3 leading-tight line-clamp-2">Chat about your feelings.</p>
+<div class="flex justify-end">
+<span class="material-symbols-outlined text-primary text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</button>
+<!-- Action 3 -->
+<button class="bg-surface border border-outline-variant/20 rounded-lg p-md text-left hover:border-primary/50 hover:bg-surface-container-high transition-all duration-250 group">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center mb-md shadow-[0_0_15px_rgba(14,165,233,0.4)] group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-sm" data-icon="air">air</span>
+</div>
+<h3 class="text-label-md font-label-md text-on-surface mb-1">Breathing</h3>
+<p class="text-[11px] text-on-surface-variant mb-3 leading-tight line-clamp-2">Guided relaxation session.</p>
+<div class="flex justify-end">
+<span class="material-symbols-outlined text-primary text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</button>
+<!-- Action 4 -->
+<button class="bg-surface border border-outline-variant/20 rounded-lg p-md text-left hover:border-primary/50 hover:bg-surface-container-high transition-all duration-250 group">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-pink-700 flex items-center justify-center mb-md shadow-[0_0_15px_rgba(244,63,94,0.4)] group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-sm" data-icon="description">description</span>
+</div>
+<h3 class="text-label-md font-label-md text-on-surface mb-1">Generate Report</h3>
+<p class="text-[11px] text-on-surface-variant mb-3 leading-tight line-clamp-2">Export your progress.</p>
+<div class="flex justify-end">
+<span class="material-symbols-outlined text-primary text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</button>
+</section>
+<!-- Weekly Progress Chart -->
+<section class="lg:col-span-2 bg-surface border border-outline-variant/30 rounded-lg p-lg flex flex-col h-full min-h-[300px]">
+<div class="flex justify-between items-center mb-md">
+<h3 class="text-headline-sm font-headline-md text-on-surface">Weekly Overview</h3>
+<select class="bg-surface-container-high border-outline-variant/30 text-label-sm rounded-md text-on-surface-variant focus:ring-primary focus:border-primary">
+<option>This Week</option>
+<option>Last Week</option>
+<option>This Month</option>
+</select>
+</div>
+<!-- Abstract Chart Area -->
+<div class="flex-1 relative w-full mt-4 flex items-end">
+<!-- Y-axis labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between text-[10px] text-on-surface-variant/50 pb-6">
+<span>100</span>
+<span>75</span>
+<span>50</span>
+<span>25</span>
+<span>0</span>
+</div>
+<!-- Grid lines -->
+<div class="absolute inset-0 ml-6 pb-6 flex flex-col justify-between pointer-events-none">
+<div class="w-full border-t border-outline-variant/10"></div>
+<div class="w-full border-t border-outline-variant/10"></div>
+<div class="w-full border-t border-outline-variant/10"></div>
+<div class="w-full border-t border-outline-variant/10"></div>
+<div class="w-full border-t border-outline-variant/30"></div>
+</div>
+<!-- Chart SVG Placeholder -->
+<div class="absolute inset-0 ml-6 pb-6 pt-2">
+<svg class="overflow-visible" height="100%" preserveaspectratio="none" viewbox="0 0 100 100" width="100%">
+<!-- Mood Line (Emerald) -->
+<path d="M0,40 L16,30 L33,45 L50,20 L66,35 L83,15 L100,25" fill="none" stroke="#34d399" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Anxiety Line (Rose) -->
+<path d="M0,80 L16,70 L33,85 L50,60 L66,75 L83,50 L100,65" fill="none" stroke="#fb7185" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- X-axis labels -->
+<div class="absolute bottom-0 left-6 right-0 flex justify-between text-[10px] text-on-surface-variant mt-2">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex justify-center gap-md mt-6 pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+<span class="text-[11px] text-on-surface-variant">Mood</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-rose-400"></div>
+<span class="text-[11px] text-on-surface-variant">Anxiety</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/90 backdrop-blur-lg dark:bg-surface/90 border-t border-outline-variant/10 shadow-[0_-4px_24px_rgba(0,0,0,0.4)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-primary active:bg-surface-variant/30 active:scale-90 transition-transform duration-200 p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 active:scale-90 transition-transform duration-200 p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-label-sm font-label-sm mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 active:scale-90 transition-transform duration-200 p-2 rounded-lg relative -top-4" href="#">
+<div class="bg-primary text-on-primary rounded-full p-3 shadow-lg shadow-primary/40">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 active:scale-90 transition-transform duration-200 p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="text-label-sm font-label-sm mt-1">Data</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 active:scale-90 transition-transform duration-200 p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

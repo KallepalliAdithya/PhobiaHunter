@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doctor Report - PhobiaGram</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#100b1f",
+                        "surface": "#151024",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "secondary-container": "#3626ce",
+                        "outline": "#958da1",
+                        "on-tertiary-container": "#88fbc6",
+                        "surface-variant": "#373147",
+                        "tertiary-fixed": "#85f8c4",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-tint": "#d2bbff",
+                        "primary": "#d2bbff",
+                        "outline-variant": "#4a4455",
+                        "primary-fixed-dim": "#d2bbff",
+                        "surface-container-low": "#1d182d",
+                        "secondary": "#c3c0ff",
+                        "inverse-surface": "#e8defb",
+                        "inverse-primary": "#732ee4",
+                        "inverse-on-surface": "#332d43",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "on-background": "#e8defb",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#1d00a5",
+                        "on-surface": "#e8defb",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#0f0069",
+                        "on-primary": "#3f008e",
+                        "surface-container-high": "#2c273c",
+                        "surface-container-highest": "#373147",
+                        "on-tertiary": "#003825",
+                        "on-error": "#690005",
+                        "surface-dim": "#151024",
+                        "on-primary-container": "#ede0ff",
+                        "surface-container": "#221c31",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#ccc3d8",
+                        "primary-container": "#7c3aed",
+                        "background": "#151024",
+                        "on-primary-fixed": "#25005a",
+                        "surface-bright": "#3c364c",
+                        "on-tertiary-fixed": "#002114",
+                        "secondary-fixed": "#e2dfff",
+                        "tertiary-container": "#007551",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "tertiary": "#68dba9",
+                        "on-secondary-container": "#b3b1ff",
+                        "primary-fixed": "#eaddff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "3xl": "64px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Sora"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Sora"],
+                        "display-md": ["Sora"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-md": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #151024; color: #e8defb; }
+        .glow-shadow { box-shadow: 0 0 24px rgba(124, 58, 237, 0.15); }
+        .glass-panel { background: rgba(26, 16, 48, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .clinical-chart {
+            background: linear-gradient(to bottom, rgba(124,58,237,0.2) 0%, rgba(124,58,237,0) 100%);
+            border-bottom: 2px solid #7c3aed;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-260px)] z-40 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 flex justify-between items-center h-16 px-xl">
+<div class="flex items-center gap-md">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">PhobiaGram</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-sm rounded-full hover:bg-surface-variant/50">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-sm rounded-full hover:bg-surface-variant/50">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant/30">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfIzGEa-jZKFnpxWDxaP4Q3kCQb53JvZnHwTcc9aRZFbN-M27Tmv95bSAGZOVc-WMYdfIz4zxS3sHO9s7HQziXdscL3_PTI1RYEOHbquAu0eALsGscFaTChZ-B_3_Qf2OWbJPNJCR_YSpb3FRFXtW8SdDMKtPbkK6IBcZR_Eyb4ERsb1KZDzwVae3g8S_4BswfoNXreOWfAJLty_w-uS7jijJuiRMoT6OkfZqWBhV74y6LkZCY8KMe2KM6wFhvxICNoVhwRtkncbjR"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full w-[260px] bg-surface/80 backdrop-blur-xl border-r border-outline-variant/20 flex-col py-lg px-md gap-sm z-50">
+<div class="px-md mb-lg">
+<h2 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">PhobiaGram</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Clinical Sanctuary</p>
+</div>
+<div class="flex-1 flex flex-col gap-sm">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-250" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-250" href="#">
+<span class="material-symbols-outlined" data-icon="healing">healing</span>
+<span class="font-label-md text-label-md">Therapy Tools</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg bg-secondary-container text-on-secondary-container font-bold transition-all duration-250 scale-102" href="#">
+<span class="material-symbols-outlined" data-icon="insights" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-250" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Community</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-250" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<button class="mt-auto w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-sm rounded-lg hover:opacity-90 transition-opacity">
+            Log Session
+        </button>
+<div class="mt-xl flex flex-col gap-sm border-t border-outline-variant/20 pt-md">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-250" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-all duration-250" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="md:ml-[260px] pt-[80px] p-md md:p-xl min-h-screen">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Header Section -->
+<div class="col-span-1 lg:col-span-12 flex flex-col md:flex-row justify-between items-start md:items-end mb-lg gap-md">
+<div>
+<h2 class="font-display-md text-display-md text-primary">Doctor Report</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Clinical progress summary for Alex Johnson.</p>
+</div>
+<div class="flex gap-sm w-full md:w-auto">
+<button class="flex-1 md:flex-none px-lg h-[44px] rounded-lg border border-outline-variant text-on-surface-variant font-label-md text-label-md opacity-50 cursor-not-allowed flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Download PDF
+                    </button>
+<button class="flex-1 md:flex-none px-lg h-[44px] rounded-lg bg-primary-container text-white font-label-md text-label-md hover:scale-[1.02] transition-transform duration-250 glow-shadow flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">magic_button</span>
+                        Generate Report
+                    </button>
+</div>
+</div>
+<!-- Report Canvas -->
+<div class="col-span-1 lg:col-span-8 space-y-lg">
+<!-- Patient Identity Card -->
+<div class="bg-[#1A1030] border border-[#251848] rounded-lg p-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+<div class="flex items-start justify-between relative z-10">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-full bg-surface-variant overflow-hidden border-2 border-primary/30">
+<img alt="Patient Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGkype1nnyu7p7jQZ-L9Wq3n-UOXlTHxDgHfso7UYqVrkgVsHXmAjpbc_g14nDm_4lABe8AMP2L6wt-m86aYNefcjc0CbpnKUuoZZSW8AQIq-itlYn9l8JMPqnXO1hxD6fGaSzZ2Yvb0b4pqVHfMglgbseEQa2uz7mWgU46vqq5urySqjrzWKG-ROfMl1lPuUWKS0yZ6V6tSTAhlyokrnSfyWFMv_uGnYjrP-I8o6821q0ZxUldEnLXzXoeo-j-8Di7QIZH3C74Pcu"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Alex Johnson</h3>
+<div class="flex gap-sm mt-xs">
+<span class="px-sm py-xs bg-surface-variant rounded font-label-sm text-label-sm text-on-surface-variant">ID: PT-8824</span>
+<span class="px-sm py-xs bg-error-container/20 text-error rounded font-label-sm text-label-sm border border-error/20">Acrophobia</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Reporting Period</p>
+<p class="font-body-md text-body-md text-on-surface mt-xs">Oct 1 - Oct 31, 2023</p>
+</div>
+</div>
+</div>
+<!-- Anxiety Trend Chart -->
+<div class="bg-[#1A1030] border border-[#251848] rounded-lg p-lg">
+<div class="flex justify-between items-center mb-lg">
+<h4 class="font-headline-md text-headline-md text-on-surface">Anxiety Trend</h4>
+<span class="px-sm py-xs bg-tertiary-container/20 text-tertiary rounded font-label-sm text-label-sm border border-tertiary/20">-15% Improvement</span>
+</div>
+<div class="h-48 w-full relative flex items-end justify-between px-md pb-md clinical-chart pt-xl">
+<!-- Mock Chart Grid Lines -->
+<div class="absolute inset-0 border-b border-outline-variant/10 flex flex-col justify-between py-md pointer-events-none">
+<div class="border-t border-outline-variant/10 w-full"></div>
+<div class="border-t border-outline-variant/10 w-full"></div>
+<div class="border-t border-outline-variant/10 w-full"></div>
+</div>
+<!-- Mock Data Points & Line -->
+<div class="relative w-full h-full flex items-end justify-between px-4">
+<svg class="absolute inset-0 h-full w-full" preserveaspectratio="none">
+<path d="M0,80 Q50,40 100,60 T200,90 T300,50 T400,20 L400,150 L0,150 Z" fill="rgba(124,58,237,0.1)"></path>
+<path d="M0,80 Q50,40 100,60 T200,90 T300,50 T400,20" fill="none" stroke="#7C3AED" stroke-width="2"></path>
+</svg>
+<!-- Data Points -->
+<div class="w-2 h-2 rounded-full bg-primary relative z-10 -mb-1" style="bottom: 53%;"></div>
+<div class="w-2 h-2 rounded-full bg-primary relative z-10 -mb-1" style="bottom: 60%;"></div>
+<div class="w-2 h-2 rounded-full bg-primary relative z-10 -mb-1" style="bottom: 40%;"></div>
+<div class="w-2 h-2 rounded-full bg-primary relative z-10 -mb-1" style="bottom: 66%;"></div>
+<div class="w-2 h-2 rounded-full bg-tertiary relative z-10 -mb-1 shadow-[0_0_8px_#68dba9]" style="bottom: 86%;"></div>
+</div>
+</div>
+<div class="flex justify-between mt-sm text-on-surface-variant font-label-sm text-label-sm px-md">
+<span>W1</span><span>W2</span><span>W3</span><span>W4</span>
+</div>
+</div>
+<!-- Section Toggles -->
+<div class="space-y-sm">
+<!-- Assessment Results -->
+<div class="bg-[#251848] rounded-lg border border-[#3B2F6B] overflow-hidden">
+<button class="w-full flex items-center justify-between p-md text-left focus:outline-none focus:ring-1 focus:ring-primary">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">assignment</span>
+<span class="font-label-md text-label-md text-on-surface">Assessment Results</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform rotate-180">expand_more</span>
+</button>
+<div class="p-md pt-0 border-t border-outline-variant/20">
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">Initial SUDS (Subjective Units of Distress Scale) score was 85/100. Post-intervention SUDS score is currently 65/100, indicating moderate progress in fear habituation concerning elevated heights.</p>
+</div>
+</div>
+<!-- Mood Data -->
+<div class="bg-[#1A1030] rounded-lg border border-[#251848] overflow-hidden hover:border-[#3B2F6B] transition-colors">
+<button class="w-full flex items-center justify-between p-md text-left focus:outline-none">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">mood</span>
+<span class="font-label-md text-label-md text-on-surface">Mood Data</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<!-- Exercises Done -->
+<div class="bg-[#1A1030] rounded-lg border border-[#251848] overflow-hidden hover:border-[#3B2F6B] transition-colors">
+<button class="w-full flex items-center justify-between p-md text-left focus:outline-none">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">fitness_center</span>
+<span class="font-label-md text-label-md text-on-surface">Exercises Done</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<!-- Recommendations -->
+<div class="bg-[#1A1030] rounded-lg border border-[#251848] overflow-hidden hover:border-[#3B2F6B] transition-colors">
+<button class="w-full flex items-center justify-between p-md text-left focus:outline-none">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">prescriptions</span>
+<span class="font-label-md text-label-md text-on-surface">Recommendations</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sidebar / Action Panel -->
+<div class="col-span-1 lg:col-span-4 space-y-lg">
+<!-- Share Widget -->
+<div class="glass-panel rounded-lg p-lg">
+<h4 class="font-label-md text-label-md text-on-surface mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">share</span> Share Report
+                    </h4>
+<div class="flex flex-col gap-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">mail</span>
+<input class="w-full h-[48px] bg-[#0F0A1E] border border-[#3B2F6B] rounded-lg pl-xl pr-sm text-on-surface font-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none placeholder-on-surface-variant/50 transition-colors" placeholder="Share via Email..." type="email"/>
+</div>
+<button class="w-full h-[44px] rounded-lg border border-[#3B2F6B] text-on-surface font-label-md text-label-md hover:bg-[#3B2F6B]/30 transition-colors flex items-center justify-center gap-xs">
+                            Send Secure Link
+                        </button>
+</div>
+</div>
+<!-- Clinical Notes Snippet -->
+<div class="bg-[#1A1030] border border-[#251848] rounded-lg p-lg">
+<h4 class="font-label-md text-label-md text-on-surface mb-sm">Quick Notes</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic border-l-2 border-primary/50 pl-md py-xs">
+                        "Patient exhibits strong physiological response to VR bridge simulation, but recovery time has decreased by 3 minutes compared to last month."
+                    </p>
+</div>
+</div>
+</div>
+</main>
+</body></html>

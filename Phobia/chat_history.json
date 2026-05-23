@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Hello! I'm your Phobia Assistant.\n\nDescribe what you're feeling, and I will provide calm, structured support.",
+    "is_user": false
+  },
+  {
+    "text": "hello",
+    "is_user": true
+  },
+  {
+    "text": "I'm here with you. What can I help you understand about your fear?",
+    "is_user": false
+  },
+  {
+    "text": "i have water phobia",
+    "is_user": true
+  },
+  {
+    "text": "Water phobia can feel overwhelming. Start by imagining being near water, then practice touching a small amount of water while breathing calmly. Build tolerance slowly and celebrate each step.",
+    "is_user": false
+  },
+  {
+    "text": "give me a more infomation",
+    "is_user": true
+  },
+  {
+    "text": "Try to describe one situation that makes you anxious, and I will share a calm response.",
+    "is_user": false
+  }
+]

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PhobiaGram - Phobia Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "on-secondary-container": "#b3b1ff",
+                        "on-background": "#e8defb",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-tertiary-container": "#88fbc6",
+                        "on-tertiary": "#003825",
+                        "surface-dim": "#151024",
+                        "on-secondary": "#1d00a5",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "outline": "#958da1",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface-container-low": "#1d182d",
+                        "tertiary-fixed": "#85f8c4",
+                        "secondary-fixed": "#e2dfff",
+                        "secondary-container": "#3626ce",
+                        "tertiary-container": "#007551",
+                        "primary": "#d2bbff",
+                        "on-primary-fixed": "#25005a",
+                        "error-container": "#93000a",
+                        "secondary": "#c3c0ff",
+                        "surface-container": "#221c31",
+                        "on-secondary-fixed": "#0f0069",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "surface-container-high": "#2c273c",
+                        "inverse-primary": "#732ee4",
+                        "tertiary": "#68dba9",
+                        "surface-container-highest": "#373147",
+                        "surface-bright": "#3c364c",
+                        "surface-variant": "#373147",
+                        "on-surface": "#e8defb",
+                        "outline-variant": "#4a4455",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "on-primary-container": "#ede0ff",
+                        "on-primary": "#3f008e",
+                        "background": "#151024",
+                        "inverse-surface": "#e8defb",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "error": "#ffb4ab",
+                        "surface": "#151024",
+                        "on-tertiary-fixed": "#002114",
+                        "primary-container": "#7c3aed",
+                        "surface-container-lowest": "#100b1f",
+                        "inverse-on-surface": "#332d43",
+                        "surface-tint": "#d2bbff",
+                        "primary-fixed": "#eaddff",
+                        "on-surface-variant": "#ccc3d8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "3xl": "64px",
+                        "xs": "4px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "display-lg": ["Sora"],
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "display-md": ["Sora"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Sora"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-md": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .breathing-glow {
+            animation: breathe 3s ease-in-out infinite;
+        }
+        @keyframes breathe {
+            0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4); transform: scale(1); }
+            50% { box-shadow: 0 0 15px 5px rgba(124, 58, 237, 0.2); transform: scale(1.05); }
+            100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); transform: scale(1); }
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(5, 150, 105, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+        }
+        
+        .typing-dot {
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-hidden flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex bg-surface-container/80 backdrop-blur-[20px] fixed left-0 top-0 h-screen w-[260px] border-r border-outline-variant/10 shadow-[0px_8px_24px_rgba(124,58,237,0.15)] flex-col py-lg px-md z-50">
+<div class="flex items-center gap-3 mb-xl">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="psychology">psychology</span>
+</div>
+<div>
+<h1 class="font-display-md text-display-md font-bold text-primary leading-tight text-xl">PhobiaGram</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Therapeutic Sanctuary</p>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-primary/10 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold border-r-2 border-primary bg-primary/5 transition-all duration-200" href="#" style="scale: 1.02;">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">Therapy Tools</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-primary/10 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-primary/10 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Community</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant font-medium hover:bg-primary/10 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/10 space-y-2">
+<button class="w-full bg-primary-container text-on-primary-container h-[44px] rounded-lg font-label-md text-label-md mb-4 hover:scale-[1.02] transition-transform duration-250 ease-[cubic-bezier(0.16,1,0.3,1)]">Start Session</button>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-primary/10 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-primary/10 hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[260px] flex flex-col h-screen relative bg-surface">
+<!-- Chat Header -->
+<header class="flex-none h-[72px] px-lg flex items-center justify-between bg-surface-container-low border-b border-outline-variant/10 z-10 shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
+<div class="flex items-center gap-4">
+<div class="relative w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border-2 border-primary/30 breathing-glow">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="flex flex-col justify-center">
+<h2 class="font-headline-md text-headline-md text-on-background leading-tight text-[18px]">Phobia Assistant</h2>
+<p class="font-body-sm text-body-sm text-[#A89CC8] text-[13px] hidden sm:block">Ask about your phobia, symptoms, or coping strategies</p>
+<div class="flex items-center gap-2 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-[#059669] pulse-dot"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[11px]">Online • Responds instantly</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-[44px] px-4 rounded-lg border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors flex items-center gap-2 hidden sm:flex">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+<span class="font-label-md text-label-md text-sm">Export Chat</span>
+</button>
+<button class="w-[44px] h-[44px] rounded-lg border border-outline-variant/30 text-on-surface-variant hover:bg-error-container hover:text-error transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</header>
+<!-- Chat Area (Scrollable) -->
+<div class="flex-1 overflow-y-auto no-scrollbar p-lg space-y-6 pb-[160px]">
+<!-- Message Group 1 (AI) -->
+<div class="flex flex-col gap-2">
+<div class="flex gap-3 items-start">
+<div class="w-8 h-8 rounded-full bg-surface-container flex-shrink-0 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[75%]">
+<div class="bg-[#251848] rounded-[4px_16px_16px_16px] p-4 border border-[#3B2F6B]/50 shadow-sm">
+<p class="font-body-sm text-body-sm text-[#E2D9F3] leading-[1.6]">Hello. I'm here to help you navigate your feelings and provide support. It looks like you've been exploring coping mechanisms for acrophobia recently.</p>
+</div>
+</div>
+</div>
+<div class="flex gap-3 items-start">
+<div class="w-8 h-8 flex-shrink-0"></div> <!-- Spacer for alignment -->
+<div class="flex flex-col gap-1 max-w-[75%]">
+<div class="bg-[#251848] rounded-[4px_16px_16px_16px] p-4 border border-[#3B2F6B]/50 shadow-sm">
+<p class="font-body-sm text-body-sm text-[#E2D9F3] leading-[1.6]">How are you feeling about heights today? Would you like to review some grounding exercises?</p>
+</div>
+<span class="font-label-sm text-label-sm text-[#6B5B95] text-[11px] mt-1 ml-1">10:42 AM</span>
+</div>
+</div>
+</div>
+<!-- Message Group 2 (User) -->
+<div class="flex flex-col gap-2 items-end">
+<div class="flex flex-col gap-1 max-w-[70%] items-end">
+<div class="bg-gradient-to-br from-[#7C3AED] to-[#4F46E5] rounded-[16px_4px_16px_16px] p-4 shadow-[0_4px_12px_rgba(124,58,237,0.2)]">
+<p class="font-body-sm text-body-sm text-white leading-[1.6]">I'm feeling a bit anxious. I have to go to a meeting on the 15th floor later this afternoon.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[11px] mt-1 mr-1">10:45 AM</span>
+</div>
+</div>
+<!-- Message Group 3 (AI) -->
+<div class="flex flex-col gap-2">
+<div class="flex gap-3 items-start">
+<div class="w-8 h-8 rounded-full bg-surface-container flex-shrink-0 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[75%]">
+<div class="bg-[#251848] rounded-[4px_16px_16px_16px] p-4 border border-[#3B2F6B]/50 shadow-sm">
+<p class="font-body-sm text-body-sm text-[#E2D9F3] leading-[1.6]">I understand. That can certainly trigger anticipatory anxiety. It's completely normal to feel this way.</p>
+</div>
+</div>
+</div>
+<div class="flex gap-3 items-start">
+<div class="w-8 h-8 flex-shrink-0"></div> <!-- Spacer for alignment -->
+<div class="flex flex-col gap-1 max-w-[75%]">
+<div class="bg-[#251848] rounded-[4px_16px_16px_16px] p-4 border border-[#3B2F6B]/50 shadow-sm">
+<p class="font-body-sm text-body-sm text-[#E2D9F3] leading-[1.6]">Let's try the 5-4-3-2-1 grounding technique right now. It can help bring your focus back to the present moment. Would you like me to guide you through it?</p>
+</div>
+<span class="font-label-sm text-label-sm text-[#6B5B95] text-[11px] mt-1 ml-1">10:46 AM</span>
+</div>
+</div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex gap-3 items-start">
+<div class="w-8 h-8 rounded-full bg-surface-container flex-shrink-0 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-[#251848] rounded-[4px_16px_16px_16px] px-4 py-3 border border-[#3B2F6B]/50 flex items-center gap-1 h-[44px]">
+<div class="w-2 h-2 rounded-full bg-primary/60 typing-dot"></div>
+<div class="w-2 h-2 rounded-full bg-primary/60 typing-dot"></div>
+<div class="w-2 h-2 rounded-full bg-primary/60 typing-dot"></div>
+</div>
+</div>
+</div>
+<!-- Input Area (Fixed Bottom) -->
+<div class="absolute bottom-0 left-0 right-0 bg-[#0F0A1E] border-t border-white/5 pt-2 pb-6 px-lg z-20">
+<!-- Suggestion Chips -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar mb-3 pb-2 -mt-12">
+<button class="flex-none bg-[#1A1030] border border-[#3B2F6B] rounded-full px-4 py-2 font-label-md text-label-md text-[13px] text-primary hover:bg-[#251848] hover:border-primary transition-colors whitespace-nowrap shadow-md">"I feel anxious in crowds"</button>
+<button class="flex-none bg-[#1A1030] border border-[#3B2F6B] rounded-full px-4 py-2 font-label-md text-label-md text-[13px] text-primary hover:bg-[#251848] hover:border-primary transition-colors whitespace-nowrap shadow-md">"Explain social phobia"</button>
+<button class="flex-none bg-[#1A1030] border border-[#3B2F6B] rounded-full px-4 py-2 font-label-md text-label-md text-[13px] text-primary hover:bg-[#251848] hover:border-primary transition-colors whitespace-nowrap shadow-md">"Help me breathe"</button>
+<button class="flex-none bg-[#1A1030] border border-[#3B2F6B] rounded-full px-4 py-2 font-label-md text-label-md text-[13px] text-primary hover:bg-[#251848] hover:border-primary transition-colors whitespace-nowrap shadow-md">"What triggers panic attacks?"</button>
+</div>
+<div class="relative max-w-4xl mx-auto flex items-center gap-2">
+<div class="flex-1 relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</div>
+<input class="w-full h-[48px] bg-[#1A1030] border border-[#3B2F6B] rounded-full pl-10 pr-10 font-body-md text-body-md text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors shadow-inner" placeholder="Ask a question or describe your fear..." type="text"/>
+<button class="absolute inset-y-0 right-2 flex items-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+</div>
+<button class="w-[48px] h-[48px] rounded-full bg-gradient-to-r from-primary-container to-[#4F46E5] flex items-center justify-center flex-shrink-0 shadow-[0_4px_12px_rgba(124,58,237,0.3)] hover:shadow-[0_4px_20px_rgba(124,58,237,0.5)] hover:scale-105 transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)]">
+<span class="material-symbols-outlined text-white" data-icon="arrow_upward">arrow_upward</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>

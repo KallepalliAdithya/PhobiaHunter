@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Phobia Tracker - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#e8defb",
+                    "secondary-container": "#3626ce",
+                    "on-primary-container": "#ede0ff",
+                    "outline": "#958da1",
+                    "tertiary-fixed-dim": "#68dba9",
+                    "on-secondary-fixed-variant": "#3323cc",
+                    "tertiary-fixed": "#85f8c4",
+                    "surface-container-lowest": "#100b1f",
+                    "surface-container": "#221c31",
+                    "on-secondary-container": "#b3b1ff",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "on-tertiary-container": "#88fbc6",
+                    "error-container": "#93000a",
+                    "tertiary-container": "#007551",
+                    "surface-variant": "#373147",
+                    "surface-container-low": "#1d182d",
+                    "primary-container": "#7c3aed",
+                    "surface-container-high": "#2c273c",
+                    "surface-tint": "#d2bbff",
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "on-secondary": "#1d00a5",
+                    "tertiary": "#68dba9",
+                    "error": "#ffb4ab",
+                    "secondary": "#c3c0ff",
+                    "on-background": "#e8defb",
+                    "secondary-fixed": "#e2dfff",
+                    "primary-fixed-dim": "#d2bbff",
+                    "on-surface-variant": "#ccc3d8",
+                    "inverse-surface": "#e8defb",
+                    "primary": "#d2bbff",
+                    "outline-variant": "#4a4455",
+                    "inverse-primary": "#732ee4",
+                    "surface-bright": "#3c364c",
+                    "on-tertiary": "#003825",
+                    "on-tertiary-fixed": "#002114",
+                    "primary-fixed": "#eaddff",
+                    "on-primary-fixed": "#25005a",
+                    "inverse-on-surface": "#332d43",
+                    "on-error": "#690005",
+                    "on-error-container": "#ffdad6",
+                    "surface-dim": "#151024",
+                    "on-secondary-fixed": "#0f0069",
+                    "on-tertiary-fixed-variant": "#005137",
+                    "surface": "#151024",
+                    "background": "#151024",
+                    "on-primary": "#3f008e",
+                    "surface-container-highest": "#373147"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "3xl": "64px",
+                    "2xl": "48px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Sora"],
+                    "headline-md": ["Sora"],
+                    "display-lg": ["Sora"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-md": ["Sora"],
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "display-md": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+          font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for sidebar */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-[#0F0A1E] text-on-surface font-body-md min-h-screen flex overflow-hidden selection:bg-primary-container selection:text-white">
+<!-- Sidebar -->
+<aside class="w-[260px] h-screen fixed left-0 top-0 flex flex-col z-50 bg-[rgba(15,10,30,0.75)] backdrop-blur-[20px] border-r border-[rgba(255,255,255,0.08)]">
+<!-- Header / Logo -->
+<div class="px-lg pt-lg pb-md flex flex-col gap-xs">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined filled text-primary-container text-2xl">psychology</span>
+<span class="text-[18px] font-headline-md text-white font-semibold">Phobia Tracker</span>
+</div>
+<span class="text-[11px] text-[#6B5B95] tracking-[0.08em] font-label-sm uppercase mt-1">CONQUER FEARS, EMBRACE LIFE</span>
+</div>
+<!-- Profile Card -->
+<div class="px-md mb-md mt-sm">
+<div class="bg-surface-container-high/50 border border-outline-variant/30 rounded-lg p-sm flex items-center gap-sm transition-all hover:bg-surface-container-highest/60 cursor-pointer">
+<div class="w-9 h-9 rounded-full p-[2px] bg-gradient-to-br from-primary-container to-secondary-container">
+<img alt="Avatar" class="w-full h-full rounded-full object-cover border-2 border-surface-container" data-alt="A close-up portrait of a professional individual with a subtle smile, lit by soft, natural-looking studio lighting against a dark, moody background. The overall aesthetic is clean, modern, and trustworthy, matching a high-end digital wellness application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSwtmXVN0n9VZiG27lQOeh1CFoQAGmuKtQ4-ldQW38ZY6E4w9ygEhZ7KHBzZkcAgVOV2d7VeiBNnCyrzGQWlowOC5iuirrmDsaQQSPjKnOyI-9h5gkE39yD2qn2Y0NJOWPmLEH-PVVKqXGUvbgGZTWzqiWtDDnBkgQmZvk-UKwWKKRTBjW-C_L3Ir1PG-vvoxeuC0ELqCmR8_dpnZ6_VVnBPEyq47xrhyXMad0uUL43bdejH_gonWZYCEcEgCWI2n06JJcEibmwrkp"/>
+</div>
+<div class="flex flex-col">
+<span class="text-[13px] font-label-md text-white">Alex Rivera</span>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
+<span class="text-[11px] text-on-surface-variant font-label-sm">Feeling okay</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto sidebar-scroll px-sm pb-lg flex flex-col gap-1 mt-sm">
+<a class="flex items-center gap-md px-sm h-[44px] rounded-[10px] bg-[rgba(124,58,237,0.15)] text-primary border-l-[3px] border-primary-container transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-[14px]">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-sm h-[44px] rounded-[10px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 transition-all border-l-[3px] border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+<span class="font-label-md text-[14px]">Phobia List</span>
+</a>
+<a class="flex items-center gap-md px-sm h-[44px] rounded-[10px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 transition-all border-l-[3px] border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="font-label-md text-[14px]">Assistant Chat</span>
+</a>
+<a class="flex items-center gap-md px-sm h-[44px] rounded-[10px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 transition-all border-l-[3px] border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span class="font-label-md text-[14px]">Self Assessment</span>
+</a>
+<a class="flex items-center gap-md px-sm h-[44px] rounded-[10px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 transition-all border-l-[3px] border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">mood</span>
+<span class="font-label-md text-[14px]">Mood Analyzer</span>
+</a>
+<a class="flex items-center gap-md px-sm h-[44px] rounded-[10px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 transition-all border-l-[3px] border-transparent mt-xs" href="#">
+<span class="material-symbols-outlined text-[20px]">self_improvement</span>
+<span class="font-label-md text-[14px]">Exercises</span>
+</a>
+<a class="flex items-center gap-md px-sm h-[44px] rounded-[10px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 transition-all border-l-[3px] border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">medical_information</span>
+<span class="font-label-md text-[14px]">Doctor Report</span>
+</a>
+<a class="flex items-center gap-md px-sm h-[44px] rounded-[10px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 transition-all border-l-[3px] border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+<span class="font-label-md text-[14px]">Health Advisor</span>
+</a>
+<a class="flex items-center gap-md px-sm h-[44px] rounded-[10px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 transition-all border-l-[3px] border-transparent mt-xs" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span class="font-label-md text-[14px]">Progress</span>
+</a>
+<a class="flex items-center gap-md px-sm h-[44px] rounded-[10px] text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 transition-all border-l-[3px] border-transparent" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-[14px]">Settings</span>
+</a>
+</nav>
+<!-- Footer -->
+<div class="mt-auto px-lg pb-lg pt-md border-t border-[rgba(255,255,255,0.08)] flex flex-col gap-sm">
+<button class="flex items-center gap-sm text-on-surface-variant hover:text-error transition-colors w-full h-[44px] px-sm rounded-lg hover:bg-error/10">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md text-[14px]">Sign Out</span>
+</button>
+<div class="text-center mt-2">
+<span class="text-[11px] text-[#3B2F6B] font-label-sm">Built with ♥</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[260px] h-screen overflow-y-auto flex flex-col relative bg-[#0F0A1E]">
+<!-- Top App Bar -->
+<header class="h-[56px] min-h-[56px] w-full border-b border-[rgba(255,255,255,0.05)] bg-[#0F0A1E]/90 backdrop-blur-md sticky top-0 z-40 flex items-center justify-between px-xl">
+<div class="flex items-center">
+<h1 class="text-headline-md font-headline-md text-on-surface">Dashboard</h1>
+</div>
+<!-- Centered Search -->
+<div class="flex-1 max-w-md mx-lg hidden md:block relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[20px]">search</span>
+<input class="w-full h-10 bg-surface-container-lowest border border-[#3B2F6B] rounded-lg pl-10 pr-4 text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container/50 transition-all outline-none placeholder:text-outline-variant" placeholder="Search insights, exercises..." type="text"/>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-lg">
+<span class="text-label-md font-label-md text-on-surface-variant hidden sm:block">Oct 24, 2023</span>
+<button class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-[#0F0A1E]"></span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 w-full max-w-[1200px] mx-auto p-xl flex flex-col gap-xl">
+<!-- Welcome Header -->
+<section class="flex flex-col gap-xs">
+<h2 class="text-display-md font-display-md text-white">Welcome back, Alex.</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">Your emotional resilience is growing. Let's review your recent progress and plan your next gentle exposure steps.</p>
+</section>
+<!-- Grid Layout Placeholder -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Card 1 -->
+<div class="col-span-1 md:col-span-2 bg-[#1A1030] border border-[#251848] rounded-lg p-lg flex flex-col gap-md h-[300px] relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent pointer-events-none"></div>
+<div class="flex items-center justify-between z-10">
+<h3 class="text-headline-sm font-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">insights</span>
+                            Anxiety Trends
+                        </h3>
+<button class="text-label-sm font-label-sm text-primary hover:text-inverse-primary transition-colors">View Details</button>
+</div>
+<div class="flex-1 flex items-center justify-center border border-dashed border-outline-variant/20 rounded-lg z-10 mt-sm bg-surface-container-lowest/30">
+<span class="text-on-surface-variant font-body-sm">Chart Placeholder</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="col-span-1 bg-[#1A1030] border border-[#251848] rounded-lg p-lg flex flex-col gap-md h-[300px]">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">task_alt</span>
+                            Next Session
+                        </h3>
+</div>
+<div class="flex-1 flex flex-col justify-center items-center gap-sm bg-surface-container-lowest/50 rounded-lg p-md">
+<div class="w-16 h-16 rounded-full bg-tertiary-container/20 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-tertiary text-3xl">record_voice_over</span>
+</div>
+<span class="text-body-md font-body-md text-on-surface font-medium text-center">Guided Exposure</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant text-center">In 2 hours</span>
+<button class="mt-4 px-md py-2 bg-primary-container text-white rounded-lg font-label-md hover:scale-[1.02] hover:shadow-[0_0_15px_rgba(124,58,237,0.3)] transition-all">Start Session</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="col-span-1 md:col-span-3 bg-[#1A1030] border border-[#251848] rounded-lg p-lg flex flex-col gap-md min-h-[200px]">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">history</span>
+                            Recent Milestones
+                        </h3>
+</div>
+<div class="flex-1 flex items-center justify-center border border-dashed border-outline-variant/20 rounded-lg mt-sm bg-surface-container-lowest/30">
+<span class="text-on-surface-variant font-body-sm">Activity Feed Placeholder</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Dashboard - SerenePath</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#b3b1ff",
+                      "on-tertiary-container": "#88fbc6",
+                      "secondary-container": "#3626ce",
+                      "on-tertiary-fixed-variant": "#005137",
+                      "primary-fixed": "#eaddff",
+                      "surface-tint": "#d2bbff",
+                      "on-primary-container": "#ede0ff",
+                      "surface-variant": "#373147",
+                      "surface-container-lowest": "#100b1f",
+                      "surface": "#151024",
+                      "inverse-primary": "#732ee4",
+                      "surface-container-high": "#2c273c",
+                      "tertiary-fixed-dim": "#68dba9",
+                      "on-primary-fixed": "#25005a",
+                      "inverse-on-surface": "#332d43",
+                      "secondary-fixed": "#e2dfff",
+                      "on-tertiary": "#003825",
+                      "surface-bright": "#3c364c",
+                      "primary": "#d2bbff",
+                      "on-primary": "#3f008e",
+                      "surface-container-highest": "#373147",
+                      "tertiary-fixed": "#85f8c4",
+                      "on-error-container": "#ffdad6",
+                      "on-surface-variant": "#ccc3d8",
+                      "primary-fixed-dim": "#d2bbff",
+                      "on-surface": "#e8defb",
+                      "outline": "#958da1",
+                      "on-primary-fixed-variant": "#5a00c6",
+                      "error": "#ffb4ab",
+                      "on-secondary-fixed-variant": "#3323cc",
+                      "secondary": "#c3c0ff",
+                      "secondary-fixed-dim": "#c3c0ff",
+                      "surface-dim": "#151024",
+                      "on-secondary-fixed": "#0f0069",
+                      "tertiary-container": "#007551",
+                      "background": "#151024",
+                      "on-secondary": "#1d00a5",
+                      "outline-variant": "#4a4455",
+                      "inverse-surface": "#e8defb",
+                      "on-background": "#e8defb",
+                      "on-tertiary-fixed": "#002114",
+                      "surface-container": "#221c31",
+                      "surface-container-low": "#1d182d",
+                      "error-container": "#93000a",
+                      "primary-container": "#7c3aed",
+                      "on-error": "#690005",
+                      "tertiary": "#68dba9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "2xl": "48px",
+                      "3xl": "64px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Sora"],
+                      "display-md": ["Sora"],
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Sora"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Sora"],
+                      "body-md": ["Inter"],
+                      "headline-lg-mobile": ["Sora"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                      "display-md": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                      "label-sm": ["12px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                      "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                      "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                      "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: #100b1f; color: #e8defb; font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(29, 24, 45, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-card {
+            background: #151024;
+            border: 1px solid rgba(124, 58, 237, 0.15);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glow-card:hover {
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.1);
+            border-color: rgba(124, 58, 237, 0.4);
+            transform: translateY(-2px);
+        }
+        .chart-gradient {
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.2) 0%, rgba(124, 58, 237, 0) 100%);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<nav class="bg-surface/80 backdrop-blur-xl dark:bg-surface/80 border-b border-outline-variant/10 shadow-sm fixed top-0 left-0 w-full z-40 flex justify-between items-center px-lg h-16 lg:hidden">
+<div class="text-headline-md font-headline-md font-bold tracking-tight text-primary dark:text-primary">SerenePath</div>
+<div class="flex gap-sm">
+<button class="text-primary dark:text-primary hover:bg-surface-container-high transition-colors duration-200 p-sm rounded-full active:scale-[0.98] flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-primary dark:text-primary hover:bg-surface-container-high transition-colors duration-200 p-sm rounded-full active:scale-[0.98] flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low/60 backdrop-blur-2xl dark:bg-surface-container-low/60 border-r border-outline-variant/20 shadow-2xl hidden lg:flex flex-col h-screen fixed left-0 top-0 p-lg w-[260px] z-50">
+<div class="mb-xl">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">SerenePath</h1>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">Clinical Sanctuary</p>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container text-label-md font-label-md py-sm rounded-lg mb-xl hover:bg-surface-container-highest/50 transition-all duration-250 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Session
+        </button>
+<div class="flex-1 flex flex-col gap-sm">
+<a class="flex items-center gap-md bg-primary-container text-on-primary-container rounded-lg px-md py-sm shadow-[0_0_15px_rgba(124,58,237,0.3)] scale-[1.02] transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-label-md font-label-md">Library</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="text-label-md font-label-md">Sessions</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-label-md font-label-md">Analysis</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="text-label-md font-label-md">Assessment</span>
+</a>
+</div>
+<div class="mt-auto border-t border-outline-variant/20 pt-md flex flex-col gap-sm">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="text-label-md font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 pt-20 lg:pt-lg pb-24 lg:pb-lg px-md lg:px-xl lg:ml-[260px] max-w-[1200px] w-full mx-auto">
+<header class="mb-lg">
+<h2 class="text-headline-lg-mobile lg:text-headline-lg font-headline-lg-mobile lg:font-headline-lg text-on-surface mb-2">Sanctuary Overview</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Your anxiety metrics are stabilizing. You are ready for your next phase.</p>
+</header>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md lg:gap-lg">
+<!-- Trend Chart (Spans wide) -->
+<div class="glow-card rounded-xl p-lg md:col-span-12 lg:col-span-8 flex flex-col relative overflow-hidden">
+<div class="flex justify-between items-start mb-xl relative z-10">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Mood &amp; Anxiety Flux</h3>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">Past 7 Days</p>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-high px-3 py-1.5 rounded-full border border-outline-variant/30">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-label-sm font-label-sm text-on-surface">Stabilizing</span>
+</div>
+</div>
+<!-- Abstract Chart Representation -->
+<div class="flex-1 relative min-h-[160px] flex items-end justify-between px-2 z-10 gap-2">
+<div class="w-full bg-surface-container-high/50 rounded-t-md h-[40%] relative group"><div class="absolute inset-x-0 bottom-full mb-2 text-center opacity-0 group-hover:opacity-100 transition-opacity text-label-sm">Mon</div></div>
+<div class="w-full bg-surface-container-high/50 rounded-t-md h-[65%] relative group"><div class="absolute inset-x-0 bottom-full mb-2 text-center opacity-0 group-hover:opacity-100 transition-opacity text-label-sm">Tue</div></div>
+<div class="w-full bg-primary-container/80 rounded-t-md h-[85%] relative group"><div class="absolute inset-x-0 bottom-full mb-2 text-center opacity-0 group-hover:opacity-100 transition-opacity text-label-sm">Wed</div></div>
+<div class="w-full bg-surface-container-high/50 rounded-t-md h-[50%] relative group"><div class="absolute inset-x-0 bottom-full mb-2 text-center opacity-0 group-hover:opacity-100 transition-opacity text-label-sm">Thu</div></div>
+<div class="w-full bg-tertiary/60 rounded-t-md h-[30%] relative group"><div class="absolute inset-x-0 bottom-full mb-2 text-center opacity-0 group-hover:opacity-100 transition-opacity text-label-sm">Fri</div></div>
+<div class="w-full bg-tertiary/80 rounded-t-md h-[25%] relative group"><div class="absolute inset-x-0 bottom-full mb-2 text-center opacity-0 group-hover:opacity-100 transition-opacity text-label-sm text-tertiary">Sat</div></div>
+</div>
+<!-- Decorative background line -->
+<div class="absolute bottom-0 left-0 w-full h-[60%] chart-gradient z-0 pointer-events-none"></div>
+</div>
+<!-- Progress Widget -->
+<div class="glow-card rounded-xl p-lg md:col-span-6 lg:col-span-4 flex flex-col justify-between">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Desensitization</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Current Phase: Open Spaces</p>
+</div>
+<div class="mt-xl">
+<div class="flex justify-between items-end mb-2">
+<span class="text-display-md font-display-md text-tertiary">68%</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant mb-2">Level 4</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full w-[68%] transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(104,219,169,0.5)]"></div>
+</div>
+</div>
+</div>
+<!-- Upcoming Session -->
+<div class="glow-card rounded-xl p-lg md:col-span-6 lg:col-span-6 flex flex-col">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<h3 class="text-headline-md font-headline-md text-on-surface">Upcoming Exposure</h3>
+</div>
+<div class="bg-surface-container-high/40 rounded-lg p-md border border-outline-variant/10 mb-md flex-1">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-label-md font-label-md text-on-surface">Virtual Reality: Elevator</h4>
+<span class="text-label-sm font-label-sm text-primary bg-primary/10 px-2 py-1 rounded-md">Today, 2:00 PM</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Guided by Dr. Aris</p>
+</div>
+<div class="bg-secondary-container/20 border border-secondary-container/30 rounded-lg p-md flex items-start gap-md">
+<span class="material-symbols-outlined text-secondary mt-0.5 text-[20px]">air</span>
+<div>
+<p class="text-label-sm font-label-sm text-secondary uppercase tracking-wider mb-1">Therapeutic Prompt</p>
+<p class="text-body-sm font-body-sm text-on-surface italic">"Breathe in for 4, hold for 4, release for 6. You are grounded."</p>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="glow-card rounded-xl p-lg md:col-span-12 lg:col-span-6 flex flex-col">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-md">Quick Interventions</h3>
+<div class="grid grid-cols-2 gap-md flex-1">
+<button class="bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/20 rounded-lg p-md flex flex-col items-center justify-center gap-2 transition-all group">
+<span class="material-symbols-outlined text-error group-hover:scale-110 transition-transform">warning</span>
+<span class="text-label-md font-label-md text-on-surface">Log Spike</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/20 rounded-lg p-md flex flex-col items-center justify-center gap-2 transition-all group">
+<span class="material-symbols-outlined text-tertiary group-hover:scale-110 transition-transform">self_improvement</span>
+<span class="text-label-md font-label-md text-on-surface">Breathe</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/20 rounded-lg p-md flex flex-col items-center justify-center gap-2 transition-all group col-span-2">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">edit_note</span>
+<span class="text-label-md font-label-md text-on-surface">Journal Entry</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface/90 backdrop-blur-lg dark:bg-surface/90 border-t border-outline-variant/10 shadow-[0_-4px_24px_rgba(0,0,0,0.4)] lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-primary active:bg-surface-variant/30 scale-90 transition-transform duration-200 p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-label-sm font-label-sm mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-sm font-label-sm mt-1">Log</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-label-sm font-label-sm mt-1">Data</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant/30 p-2 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

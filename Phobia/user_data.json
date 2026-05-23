@@ -1,0 +1,153 @@
+{
+    "sessions": [
+        {
+            "date": "2025-08-05",
+            "rating": 10,
+            "note": "new"
+        },
+        {
+            "date": "2025-08-05",
+            "rating": 2,
+            "note": "old"
+        },
+        {
+            "date": "2025-08-05",
+            "rating": 1,
+            "note": ""
+        },
+        {
+            "date": "2025-08-05",
+            "rating": 2,
+            "note": "bbdfbdf"
+        },
+        {
+            "date": "2025-08-06",
+            "rating": 10,
+            "note": "this is my new app for phobia test ,And this content all type of phobia by which a person can get to know about the description an the symptoms about it."
+        },
+        {
+            "date": "2025-08-08",
+            "rating": 2,
+            "note": ""
+        },
+        {
+            "date": "2025-08-08",
+            "rating": 5,
+            "note": ""
+        },
+        {
+            "date": "2025-08-08",
+            "rating": 1,
+            "note": ""
+        },
+        {
+            "date": "2025-08-08",
+            "rating": 8,
+            "note": ""
+        },
+        {
+            "date": "2025-08-08",
+            "rating": 7,
+            "note": ""
+        },
+        {
+            "date": "2025-08-08",
+            "rating": 6,
+            "note": "fbdfgdg"
+        },
+        {
+            "date": "2025-08-08",
+            "rating": 6,
+            "note": ""
+        },
+        {
+            "date": "2025-08-08",
+            "rating": 7,
+            "note": ""
+        },
+        {
+            "date": "2025-08-12",
+            "rating": 10,
+            "note": "fhsfjsdhflsjfhsdjf"
+        },
+        {
+            "date": "2025-08-12",
+            "rating": 6,
+            "note": "sfjghsdjkgfshdjkgshjkghsdkgjh"
+        },
+        {
+            "date": "2025-08-12",
+            "rating": 6,
+            "note": "gsdfhkgjsgjk"
+        },
+        {
+            "date": "2025-08-12",
+            "rating": 6,
+            "note": "gsdfhkgjsgjk"
+        },
+        {
+            "date": "2025-08-12",
+            "rating": 6,
+            "note": "i am suyash pTIL"
+        },
+        {
+            "date": "2025-08-12",
+            "rating": 5,
+            "note": ""
+        },
+        {
+            "date": "2025-08-13",
+            "rating": 8,
+            "note": "This is for demo session for the phobic patient."
+        },
+        {
+            "date": "2025-08-13",
+            "rating": 5,
+            "note": ""
+        },
+        {
+            "date": "2025-08-26",
+            "rating": 6,
+            "note": ""
+        },
+        {
+            "date": "2025-08-26",
+            "rating": 4,
+            "note": ""
+        },
+        {
+            "date": "2025-08-26",
+            "rating": 7,
+            "note": ""
+        },
+        {
+            "date": "2025-08-26",
+            "rating": 3,
+            "note": "this is my rate"
+        },
+        {
+            "date": "2025-08-29",
+            "rating": 7,
+            "note": ""
+        },
+        {
+            "date": "2025-08-29",
+            "rating": 7,
+            "note": "edwegfku"
+        },
+        {
+            "date": "2026-05-19",
+            "rating": 6,
+            "note": ""
+        }
+    ],
+    "journals": [
+        {
+            "date": "2026-05-19",
+            "text": "somtime this water phbia are vary high to my body ill have rasis to",
+            "score": 5,
+            "triggers": [],
+            "summary": "Moderate stress levels. You're handling things okay, but could use some relaxation."
+        }
+    ]
+}

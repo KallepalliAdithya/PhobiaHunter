@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Therapist Analytics View | SerenePath</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-container": "#b3b1ff", "on-tertiary-container": "#88fbc6", "secondary-container": "#3626ce", "on-tertiary-fixed-variant": "#005137", "primary-fixed": "#eaddff", "surface-tint": "#d2bbff", "on-primary-container": "#ede0ff", "surface-variant": "#373147", "surface-container-lowest": "#100b1f", "surface": "#151024", "inverse-primary": "#732ee4", "surface-container-high": "#2c273c", "tertiary-fixed-dim": "#68dba9", "on-primary-fixed": "#25005a", "inverse-on-surface": "#332d43", "secondary-fixed": "#e2dfff", "on-tertiary": "#003825", "surface-bright": "#3c364c", "primary": "#d2bbff", "on-primary": "#3f008e", "surface-container-highest": "#373147", "tertiary-fixed": "#85f8c4", "on-error-container": "#ffdad6", "on-surface-variant": "#ccc3d8", "primary-fixed-dim": "#d2bbff", "on-surface": "#e8defb", "outline": "#958da1", "on-primary-fixed-variant": "#5a00c6", "error": "#ffb4ab", "on-secondary-fixed-variant": "#3323cc", "secondary": "#c3c0ff", "secondary-fixed-dim": "#c3c0ff", "surface-dim": "#151024", "on-secondary-fixed": "#0f0069", "tertiary-container": "#007551", "background": "#151024", "on-secondary": "#1d00a5", "outline-variant": "#4a4455", "inverse-surface": "#e8defb", "on-background": "#e8defb", "on-tertiary-fixed": "#002114", "surface-container": "#221c31", "surface-container-low": "#1d182d", "error-container": "#93000a", "primary-container": "#7c3aed", "on-error": "#690005", "tertiary": "#68dba9"
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    spacing: { "xs": "4px", "sm": "8px", "md": "16px", "lg": "24px", "xl": "32px", "2xl": "48px", "3xl": "64px" },
+                    fontFamily: {
+                        "headline-md": ["Sora"], "display-md": ["Sora"], "label-sm": ["Inter"], "label-md": ["Inter"], "display-lg": ["Sora"], "body-sm": ["Inter"], "headline-lg": ["Sora"], "body-md": ["Inter"], "headline-lg-mobile": ["Sora"], "body-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "display-md": ["36px", { lineHeight: "44px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "label-sm": ["12px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "500" }],
+                        "label-md": ["14px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "headline-lg": ["28px", { lineHeight: "36px", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        /* Clinical Sparkline Base */
+        .spark-bar { transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        /* Scrollbar hiding for clean bento look */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #373147; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden lg:flex flex-col h-screen fixed left-0 top-0 p-lg w-[260px] z-50 bg-surface-container-low/60 backdrop-blur-2xl border-r border-outline-variant/20 shadow-2xl">
+<div class="flex items-center gap-md mb-xl">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_0_15px_rgba(124,58,237,0.3)]">
+<span class="material-symbols-outlined fill">psychology</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">SerenePath</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Clinical Sanctuary</p>
+</div>
+</div>
+<div class="flex-1 space-y-sm">
+<!-- Inactive -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-label-md font-label-md">Library</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="text-label-md font-label-md">Sessions</span>
+</a>
+<!-- Active (Analysis maps to Analytics) -->
+<a class="flex items-center gap-md bg-primary-container text-on-primary-container rounded-lg px-md py-sm shadow-[0_0_15px_rgba(124,58,237,0.3)] scale-[1.02] transition-transform" href="#">
+<span class="material-symbols-outlined fill">insights</span>
+<span class="text-label-md font-label-md">Analysis</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="text-label-md font-label-md">Assessment</span>
+</a>
+</div>
+<button class="w-full mt-lg bg-primary-container hover:bg-inverse-primary text-on-primary-container text-label-md font-label-md py-sm rounded-lg transition-colors duration-250 shadow-[0_4px_12px_rgba(124,58,237,0.2)]">
+            New Session
+        </button>
+<div class="mt-xl space-y-sm pt-md border-t border-outline-variant/20">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="text-label-md font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm rounded-lg hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-250" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- BottomNavBar (Mobile) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/90 backdrop-blur-lg rounded-t-xl border-t border-outline-variant/10 shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/30 rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/30 rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-label-sm font-label-sm mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/30 rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-label-sm font-label-sm mt-1">Log</span>
+</a>
+<!-- Active (Data maps to Analytics) -->
+<a class="flex flex-col items-center justify-center text-primary scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined fill">bar_chart</span>
+<span class="text-label-sm font-label-sm mt-1 font-bold">Data</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/30 rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-[260px] flex flex-col w-full relative">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-full lg:w-[calc(100%-260px)] z-40 flex justify-between items-center px-lg h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 shadow-sm transition-all">
+<div class="lg:hidden">
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-primary">SerenePath</span>
+</div>
+<div class="hidden lg:block text-headline-md font-headline-md text-on-surface">
+                Analytics Overview
+            </div>
+<div class="flex items-center gap-md">
+<!-- Search -->
+<div class="hidden md:flex items-center bg-surface-container-high rounded-full px-4 py-1.5 border border-outline-variant/20 focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none text-body-sm font-body-sm text-on-surface focus:ring-0 placeholder:text-on-surface-variant/50 w-48 outline-none ml-2" placeholder="Find patient or metric..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors duration-200 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant/30 overflow-hidden ml-sm">
+<img alt="Therapist Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a medical practitioner in a clinical but warm environment, softly lit to convey empathy and trustworthiness, against a neutral muted background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVoJnW5Ys7cFN5whGUjIj4s6w2Fsko9hvSatn9faZpsZdjRohW1dX1Yiv_aD_73CvfPvMBinkrT1fOlxshgNQ_WyYG7zqmihhI5YEv0Oiv1uJ4S52awSIg2SXjCfpH_IqKJrNE5E3NEJXKz551Kq4c9HOl3q3mP2_PdEWwSY-nqDjeOndyHKyacwFKu1yohDfNYyKLQz584j8gSGHnscKMWJJxzosh54DNlEIh6Aasd7E9GliOOok8Z1UAUItFCa-P8PDMbC87yYUE"/>
+</div>
+</div>
+</header>
+<!-- Analytics Dashboard Content -->
+<div class="pt-24 pb-24 lg:pb-lg px-md lg:px-xl flex-1 overflow-y-auto">
+<div class="mb-lg lg:hidden">
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">Analytics Overview</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Reviewing clinical metrics and patient progress.</p>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-md">
+<!-- Patient Population Health (Span wide) -->
+<div class="col-span-1 md:col-span-6 lg:col-span-8 bg-surface rounded-xl border border-outline-variant/30 p-lg shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Population Health Index</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Aggregate metrics for active caseload</p>
+</div>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">monitoring</span>
+</div>
+<div class="grid grid-cols-3 gap-md mt-auto">
+<div class="bg-surface-container-low rounded-lg p-md border border-outline-variant/20">
+<span class="text-label-sm font-label-sm text-on-surface-variant block mb-1">Active Patients</span>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">124</span>
+<span class="text-label-sm font-label-sm text-tertiary flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_upward</span> 4%</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-md border border-outline-variant/20">
+<span class="text-label-sm font-label-sm text-on-surface-variant block mb-1">Avg. GAD-7 Score</span>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-headline-lg text-primary">8.2</span>
+<span class="text-label-sm font-label-sm text-tertiary flex items-center"><span class="material-symbols-outlined text-[14px]">arrow_downward</span> 1.5</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-md border border-outline-variant/20">
+<span class="text-label-sm font-label-sm text-on-surface-variant block mb-1">Session Adherence</span>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-headline-lg text-on-surface">92%</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Target: 90%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- High-Risk Alerts (Span 4) -->
+<div class="col-span-1 md:col-span-3 lg:col-span-4 bg-surface rounded-xl border border-error/20 p-lg shadow-sm relative overflow-hidden flex flex-col">
+<div class="absolute top-0 right-0 w-32 h-32 bg-error/5 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex items-center gap-sm mb-md text-error">
+<span class="material-symbols-outlined fill">warning</span>
+<h3 class="text-label-md font-label-md font-bold uppercase tracking-wider">Attention Required</h3>
+</div>
+<div class="space-y-sm flex-1 overflow-y-auto pr-2">
+<!-- Alert Item -->
+<div class="bg-error-container/20 border border-error/20 rounded-lg p-sm flex items-start gap-md">
+<div class="w-2 h-2 rounded-full bg-error mt-1.5 shrink-0"></div>
+<div>
+<p class="text-body-sm font-body-sm text-on-surface font-semibold">Sarah Jenkins</p>
+<p class="text-label-sm font-label-sm text-error/80">Elevated PHQ-9 (+4 points) over 7 days.</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-lg p-sm flex items-start gap-md">
+<div class="w-2 h-2 rounded-full bg-secondary mt-1.5 shrink-0"></div>
+<div>
+<p class="text-body-sm font-body-sm text-on-surface font-semibold">Marcus Vance</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Missed two consecutive sessions.</p>
+</div>
+</div>
+<!-- Alert Item -->
+<div class="bg-surface-container-low border border-outline-variant/20 rounded-lg p-sm flex items-start gap-md">
+<div class="w-2 h-2 rounded-full bg-secondary mt-1.5 shrink-0"></div>
+<div>
+<p class="text-body-sm font-body-sm text-on-surface font-semibold">Elena Rostova</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Sudden drop in sleep tracking data.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Session Completion Bar Charts (Span half) -->
+<div class="col-span-1 md:col-span-3 lg:col-span-4 bg-surface rounded-xl border border-outline-variant/30 p-lg shadow-sm">
+<h3 class="text-label-md font-label-md text-on-surface-variant mb-xl">Weekly Session Activity</h3>
+<div class="flex items-end justify-between h-32 gap-2 mt-4 relative">
+<!-- Grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+<div class="border-b border-on-surface w-full h-0"></div>
+<div class="border-b border-on-surface w-full h-0"></div>
+<div class="border-b border-on-surface w-full h-0"></div>
+</div>
+<!-- Bars -->
+<div class="w-full flex flex-col items-center gap-1 group">
+<div class="w-full bg-primary-container rounded-t-sm h-[40%] group-hover:bg-primary transition-colors"></div>
+<span class="text-[10px] text-on-surface-variant">M</span>
+</div>
+<div class="w-full flex flex-col items-center gap-1 group">
+<div class="w-full bg-primary-container rounded-t-sm h-[65%] group-hover:bg-primary transition-colors"></div>
+<span class="text-[10px] text-on-surface-variant">T</span>
+</div>
+<div class="w-full flex flex-col items-center gap-1 group">
+<div class="w-full bg-primary-container rounded-t-sm h-[85%] group-hover:bg-primary transition-colors"></div>
+<span class="text-[10px] text-on-surface-variant">W</span>
+</div>
+<div class="w-full flex flex-col items-center gap-1 group">
+<div class="w-full bg-primary-container rounded-t-sm h-[50%] group-hover:bg-primary transition-colors"></div>
+<span class="text-[10px] text-on-surface-variant">T</span>
+</div>
+<div class="w-full flex flex-col items-center gap-1 group">
+<div class="w-full bg-tertiary/80 rounded-t-sm h-[90%] group-hover:bg-tertiary transition-colors relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-surface-container-high text-on-surface text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">18</div>
+</div>
+<span class="text-[10px] text-on-surface-variant font-bold text-tertiary">F</span>
+</div>
+</div>
+</div>
+<!-- Patient Details List with Sparklines (Span wide) -->
+<div class="col-span-1 md:col-span-6 lg:col-span-8 bg-surface rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm flex flex-col">
+<div class="p-lg border-b border-outline-variant/10 flex justify-between items-center bg-surface-container-lowest/50">
+<h3 class="text-headline-md font-headline-md text-on-surface">Patient Trajectories</h3>
+<button class="text-label-sm font-label-sm text-primary hover:text-primary-fixed transition-colors flex items-center gap-1">
+                            View Full Register <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container-low/30">
+<th class="py-md px-lg text-label-sm font-label-sm text-on-surface-variant font-medium">Patient</th>
+<th class="py-md px-lg text-label-sm font-label-sm text-on-surface-variant font-medium">Primary Focus</th>
+<th class="py-md px-lg text-label-sm font-label-sm text-on-surface-variant font-medium">Recent Mood Trend</th>
+<th class="py-md px-lg text-label-sm font-label-sm text-on-surface-variant font-medium text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-highest/20 transition-colors">
+<td class="py-md px-lg">
+<p class="text-body-sm font-body-sm text-on-surface font-semibold">David Chen</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">ID: #4920</p>
+</td>
+<td class="py-md px-lg text-body-sm font-body-sm text-on-surface-variant">Social Anxiety</td>
+<td class="py-md px-lg w-32">
+<!-- CSS Sparkline Array (Improving) -->
+<div class="flex items-end gap-1 h-6">
+<div class="w-2 bg-on-surface-variant/30 rounded-full h-[30%]"></div>
+<div class="w-2 bg-on-surface-variant/30 rounded-full h-[40%]"></div>
+<div class="w-2 bg-tertiary/50 rounded-full h-[60%]"></div>
+<div class="w-2 bg-tertiary/80 rounded-full h-[75%]"></div>
+<div class="w-2 bg-tertiary rounded-full h-[90%]"></div>
+</div>
+</td>
+<td class="py-md px-lg text-right">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-tertiary/10 border border-tertiary/20 text-tertiary text-[10px] font-bold uppercase tracking-wider">
+                                            Improving
+                                        </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-highest/20 transition-colors">
+<td class="py-md px-lg">
+<p class="text-body-sm font-body-sm text-on-surface font-semibold">Sarah Jenkins</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">ID: #5112</p>
+</td>
+<td class="py-md px-lg text-body-sm font-body-sm text-on-surface-variant">MDD</td>
+<td class="py-md px-lg w-32">
+<!-- CSS Sparkline Array (Declining) -->
+<div class="flex items-end gap-1 h-6">
+<div class="w-2 bg-on-surface-variant/50 rounded-full h-[80%]"></div>
+<div class="w-2 bg-on-surface-variant/50 rounded-full h-[70%]"></div>
+<div class="w-2 bg-error/50 rounded-full h-[40%]"></div>
+<div class="w-2 bg-error/80 rounded-full h-[30%]"></div>
+<div class="w-2 bg-error rounded-full h-[20%]"></div>
+</div>
+</td>
+<td class="py-md px-lg text-right">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-error/10 border border-error/20 text-error text-[10px] font-bold uppercase tracking-wider">
+                                            Review Needed
+                                        </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-highest/20 transition-colors">
+<td class="py-md px-lg">
+<p class="text-body-sm font-body-sm text-on-surface font-semibold">Aisha Patel</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">ID: #3884</p>
+</td>
+<td class="py-md px-lg text-body-sm font-body-sm text-on-surface-variant">PTSD</td>
+<td class="py-md px-lg w-32">
+<!-- CSS Sparkline Array (Stable) -->
+<div class="flex items-end gap-1 h-6">
+<div class="w-2 bg-primary/40 rounded-full h-[50%]"></div>
+<div class="w-2 bg-primary/50 rounded-full h-[55%]"></div>
+<div class="w-2 bg-primary/60 rounded-full h-[50%]"></div>
+<div class="w-2 bg-primary/70 rounded-full h-[60%]"></div>
+<div class="w-2 bg-primary/80 rounded-full h-[55%]"></div>
+</div>
+</td>
+<td class="py-md px-lg text-right">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-variant border border-outline-variant/30 text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">
+                                            Stable
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

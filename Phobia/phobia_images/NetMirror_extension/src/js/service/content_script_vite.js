@@ -1,0 +1,1 @@
+(async()=>{await import(chrome.runtime.getURL("assets/src/js/service/content_script_vite-4ac27ed4.js"))})();

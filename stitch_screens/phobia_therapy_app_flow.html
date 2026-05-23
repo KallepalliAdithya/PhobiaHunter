@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Phobia Tracker - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#100b1f",
+                    "surface": "#151024",
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "secondary-container": "#3626ce",
+                    "outline": "#958da1",
+                    "on-tertiary-container": "#88fbc6",
+                    "surface-variant": "#373147",
+                    "tertiary-fixed": "#85f8c4",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "surface-tint": "#d2bbff",
+                    "primary": "#d2bbff",
+                    "outline-variant": "#4a4455",
+                    "primary-fixed-dim": "#d2bbff",
+                    "surface-container-low": "#1d182d",
+                    "secondary": "#c3c0ff",
+                    "inverse-surface": "#e8defb",
+                    "inverse-primary": "#732ee4",
+                    "inverse-on-surface": "#332d43",
+                    "on-tertiary-fixed-variant": "#005137",
+                    "tertiary-fixed-dim": "#68dba9",
+                    "on-background": "#e8defb",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#1d00a5",
+                    "on-surface": "#e8defb",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#0f0069",
+                    "on-primary": "#3f008e",
+                    "surface-container-high": "#2c273c",
+                    "surface-container-highest": "#373147",
+                    "on-tertiary": "#003825",
+                    "on-error": "#690005",
+                    "surface-dim": "#151024",
+                    "on-primary-container": "#ede0ff",
+                    "surface-container": "#221c31",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#ccc3d8",
+                    "primary-container": "#7c3aed",
+                    "background": "#151024",
+                    "on-primary-fixed": "#25005a",
+                    "surface-bright": "#3c364c",
+                    "on-tertiary-fixed": "#002114",
+                    "secondary-fixed": "#e2dfff",
+                    "tertiary-container": "#007551",
+                    "on-secondary-fixed-variant": "#3323cc",
+                    "tertiary": "#68dba9",
+                    "on-secondary-container": "#b3b1ff",
+                    "primary-fixed": "#eaddff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "3xl": "64px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Sora"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Sora"],
+                    "display-md": ["Sora"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-md": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.4;
+            border-radius: 50%;
+            animation: rotateBlob 20s infinite linear;
+        }
+        @keyframes rotateBlob {
+            0% { transform: rotate(0deg) scale(1) translate(0, 0); }
+            33% { transform: rotate(120deg) scale(1.1) translate(20px, -20px); }
+            66% { transform: rotate(240deg) scale(0.9) translate(-20px, 20px); }
+            100% { transform: rotate(360deg) scale(1) translate(0, 0); }
+        }
+        .blob-1 { top: 10%; left: 15%; width: 400px; height: 400px; background: var(--color-primary-container, #7c3aed); animation-direction: normal; }
+        .blob-2 { bottom: 10%; right: 15%; width: 500px; height: 500px; background: var(--color-secondary-container, #3626ce); animation-direction: reverse; animation-duration: 25s; }
+        .glass-card {
+            background: rgba(21, 16, 36, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 24px 64px -12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .input-glow:focus-within {
+            box-shadow: 0 0 0 1px var(--color-primary, #d2bbff), 0 0 16px rgba(124, 58, 237, 0.2);
+        }
+        .btn-glow {
+            box-shadow: 0 4px 14px 0 rgba(124, 58, 237, 0.39);
+        }
+        .btn-glow:hover {
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+            transform: translateY(-1px) scale(1.02);
+        }
+        .transition-spring {
+            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+            transition-duration: 250ms;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex items-center justify-center relative overflow-hidden">
+<!-- Animated Background Blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<!-- Login Container -->
+<main class="w-full max-w-[480px] px-md relative z-10">
+<!-- Glassmorphic Card -->
+<div class="glass-card rounded-[24px] p-xl flex flex-col gap-xl w-full">
+<!-- Header Section -->
+<div class="flex flex-col items-center text-center gap-sm mt-sm">
+<div class="w-16 h-16 rounded-full bg-surface-container-lowest border border-outline-variant/30 flex items-center justify-center mb-sm shadow-[0_0_32px_rgba(124,58,237,0.3)]">
+<span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">neurology</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Phobia Tracker</h1>
+<p class="font-body-md text-body-md text-on-surface-variant italic">Conquer Fears. Embrace Life.</p>
+</div>
+<!-- Form Section -->
+<form class="flex flex-col gap-lg w-full" onsubmit="event.preventDefault();">
+<div class="flex flex-col gap-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant ml-xs" for="username">Username or Email</label>
+<div class="relative w-full input-glow transition-all duration-200 rounded-lg">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">person</span>
+<input class="w-full h-[48px] bg-surface-container-lowest border border-outline-variant/50 rounded-lg pl-[48px] pr-md font-body-md text-body-md text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-0 transition-colors bg-opacity-80" id="username" placeholder="Enter your credentials" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center ml-xs mr-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-fixed transition-colors" href="#">Forgot?</a>
+</div>
+<div class="relative w-full input-glow transition-all duration-200 rounded-lg">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">lock</span>
+<input class="w-full h-[48px] bg-surface-container-lowest border border-outline-variant/50 rounded-lg pl-[48px] pr-[48px] font-body-md text-body-md text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-0 transition-colors bg-opacity-80" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors flex items-center justify-center h-full" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-md mt-sm">
+<button class="w-full h-[44px] bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg flex items-center justify-center gap-sm btn-glow transition-spring border border-white/10" type="submit">
+<span>Log Session</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full h-[44px] bg-transparent text-primary font-label-md text-label-md rounded-lg flex items-center justify-center border border-outline-variant/50 hover:bg-surface-variant/30 hover:border-outline transition-spring" type="button">
+                        Create Account
+                    </button>
+</div>
+</form>
+<!-- Footer -->
+<div class="text-center mt-sm mb-xs">
+<p class="font-body-sm text-body-sm text-on-surface-variant/70">
+                    By continuing you agree to <a class="text-primary hover:underline" href="#">Terms</a> &amp; <a class="text-primary hover:underline" href="#">Privacy</a>
+</p>
+</div>
+</div>
+</main>
+</body></html>

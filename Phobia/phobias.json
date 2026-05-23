@@ -1,0 +1,51 @@
+{
+    "Arachnophobia": {
+        "description": "Extreme or irrational fear of spiders and other arachnids.",
+        "symptoms": "Sweating, trembling, panic attacks, avoidance behaviors.",
+        "dsm_5_category": "Specific Phobia (Animal Type)",
+        "clinical_treatments": "Exposure Therapy, CBT, Virtual Reality Exposure",
+        "prevalence_rate": "~3.5% to 6.1% of the global population"
+    },
+    "Acrophobia": {
+        "description": "Intense fear of heights that can cause significant anxiety and panic.",
+        "symptoms": "Vertigo, dizziness, shortness of breath, fear of falling.",
+        "dsm_5_category": "Specific Phobia (Natural Environment Type)",
+        "clinical_treatments": "Cognitive Behavioral Therapy (CBT), VR Exposure",
+        "prevalence_rate": "~2% to 5% of the global population"
+    },
+    "Claustrophobia": {
+        "description": "Fear of confined, small, or crowded spaces.",
+        "symptoms": "Shortness of breath, sweating, rapid heartbeat, hyperventilation.",
+        "dsm_5_category": "Specific Phobia (Situational Type)",
+        "clinical_treatments": "Exposure Therapy, Relaxation Techniques",
+        "prevalence_rate": "~5% to 7% of the global population"
+    },
+    "Agoraphobia": {
+        "description": "Fear of places and situations that might cause panic, helplessness, or embarrassment.",
+        "symptoms": "Panic attacks, fear of leaving home, avoidance of crowds.",
+        "dsm_5_category": "Agoraphobia (Distinct DSM-5 Diagnosis)",
+        "clinical_treatments": "CBT, SSRIs, Systematic Desensitization",
+        "prevalence_rate": "~1.7% of adolescents and adults"
+    },
+    "Trypanophobia": {
+        "description": "Extreme fear of medical procedures involving injections or hypodermic needles.",
+        "symptoms": "Fainting (vasovagal syncope), nausea, severe anxiety during medical visits.",
+        "dsm_5_category": "Specific Phobia (Blood-Injection-Injury Type)",
+        "clinical_treatments": "Applied Tension Techniques, Exposure Therapy",
+        "prevalence_rate": "~10% of adults"
+    },
+    "Social Phobia": {
+        "description": "Intense, persistent fear of being watched and judged by others.",
+        "symptoms": "Blushing, sweating, trembling, fear of speaking, rapid heart rate.",
+        "dsm_5_category": "Social Anxiety Disorder",
+        "clinical_treatments": "CBT, SSRIs, Beta-blockers, Group Therapy",
+        "prevalence_rate": "~7.1% of US adults"
+    },
+    "Aerophobia": {
+        "description": "Fear of flying in helicopters, airplanes, or other flying vehicles.",
+        "symptoms": "Nausea, panic attacks, sweating before or during flights.",
+        "dsm_5_category": "Specific Phobia (Situational Type)",
+        "clinical_treatments": "CBT, Anti-anxiety medication, Flight Simulation",
+        "prevalence_rate": "~2.5% to 6.5% of the population"
+    }
+}
